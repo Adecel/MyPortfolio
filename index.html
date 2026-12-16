@@ -238,7 +238,7 @@ footer{background:var(--deep);color:var(--mute);text-align:center;padding:22px 1
     <div class="bio">
       <div class="kicker" data-i18n="about.kicker">Character profile</div>
       <h2 data-s data-i18n="about.title">The developer who builds more or less everything</h2>
-      <p data-i18n="about.bio">I'm a developer who likes owning the whole story: the interface people touch, the APIs behind it, the database underneath and the server it runs on. Web, mobile, back end, tooling, the odd game. If it runs on a screen, I want to build it.</p>
+      <p data-i18n="about.bio">As an experienced and motivated full-stack developer with a background in Application Development from Cape Peninsula University of Technology (CPUT), I bring proven expertise in designing, developing, and maintaining scalable software solutions. I am passionate about continuous learning and committed to leveraging my technical skills and industry experience to deliver high-quality results. I thrive in collaborative environments and am eager to contribute to the success of your software development team.</p>
       <div class="bars" id="bars"></div>
       <div class="sample" data-i18n="about.sample">Sample profile text and stats, to be replaced with yours.</div>
     </div>
@@ -277,8 +277,8 @@ footer{background:var(--deep);color:var(--mute);text-align:center;padding:22px 1
   <div class="wrap">
     <h2 data-s data-i18n="contact.title">Join the party</h2>
     <p data-i18n="contact.desc">Got a product to build, a team that needs another player, or a wild idea? Send a message and let's write the next episode together.</p>
-    <div class="mail"><span id="addr">hello@yourdomain.dev</span><button id="copy" data-i18n="contact.copy">Copy email</button></div>
-    <div class="socials"><a href="#" rel="noopener" data-i18n="social.github">GitHub</a><a href="#" rel="noopener" data-i18n="social.linkedin">LinkedIn</a><a href="#" rel="noopener" data-i18n="social.twitter">X / Twitter</a><a href="#" rel="noopener" data-i18n="social.resume">Résumé</a></div>
+    <div class="mail"><span id="addr">rustymabiala150@gmail.com</span><button id="copy" data-i18n="contact.copy">Copy email</button></div>
+    <div class="socials"><a href="https://github.com/Adecel" rel="noopener" data-i18n="social.github">GitHub</a><a href="https://www.linkedin.com/in/adecelrusty-mabiala-2830aa1a8/" rel="noopener" data-i18n="social.linkedin">LinkedIn</a><a href="https://twitter.com" rel="noopener" data-i18n="social.twitter">X / Twitter</a><a href="resume.pdf" download data-i18n="social.resume">Résumé</a></div>
     <div class="sample" data-i18n="contact.sample">Placeholder email and links.</div>
     <div class="tbc" data-i18n="contact.tbc">To be continued…<small>Next episode: your project</small></div>
   </div>
@@ -308,7 +308,7 @@ function setLang(newLang){lang=newLang;localStorage.setItem('lang',lang);$('#lan
 function updateUI(){document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;const val=t(key);if(typeof val==='string'){if(key.includes('hint')||key.includes('tbc'))el.innerHTML=val;else if(key==='hero.rolePrefix'){el.firstChild.textContent=val+' ';}else el.textContent=val;}});renderDynamicContent();}
 function renderDynamicContent(){renderBars();renderGroups();renderEpisodes();renderArcs();}
 function renderBars(){const bars=t('bars');$('#bars').innerHTML=bars.map(([n,v])=>`<div class="bar"><span>${n}</span><div class="t"><div class="f" style="width:${v}%"></div></div><span>${v}</span></div>`).join('');}
-function renderGroups(){const groups=[['Frontend','攻',['React','Next.js','TypeScript','Vue','Tailwind','Three.js']],['Back end','守',['Node.js','Python','Go','REST','GraphQL','WebSockets']],['Data','記',['PostgreSQL','MongoDB','Redis','Prisma','Firebase']],['Mobile','速',['React Native','Flutter','Expo','PWA']],['DevOps','鋼',['Docker','Linux','CI/CD','AWS','Nginx']],['Tools','術',['Git','Figma','Vite','Jest','Playwright']]];$('#groups').innerHTML=groups.map(([n,k,a])=>`<div class="grp"><h3>${n}<span>${k}</span></h3><div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('');}
+function renderGroups(){const groups=[['Frontend','攻',['JavaScript','HTML5 & CSS3','Laravel & PHP','Vue','Tailwind','React']],['Back end','守',['C# & Java','Python3','SQL','REST','GraphQL','Node.js']],['Data','記',['SQL','PostgreSQL','MongoDB','Redis','Firebase']],['Mobile','速',['Android','React Native','Flutter','Expo','PWA']],['DevOps','鋼',['Docker','Linux','CI/CD','AWS','Nginx']],['Tools','術',['Git','Figma','Vite','Jest','Playwright']]];$('#groups').innerHTML=groups.map(([n,k,a])=>`<div class="grp"><h3>${n}<span>${k}</span></h3><div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('');}
 function renderEpisodes(){const eps=[['Kanban no Kiseki','A real-time project board where teams drag, comment and ship together, with live cursors.',['React','Node.js','WebSockets','PostgreSQL'],'linear-gradient(135deg,#ff5d8f,#ffc24b)','速'],['Pocket Market','A mobile marketplace with chat, payments and offline-first listings.',['React Native','Firebase','Stripe'],'linear-gradient(135deg,#3fd0c9,#2a6fdb)','市'],['Sentinel','An API gateway with rate limits, auth and a live monitoring dashboard.',['Go','Redis','Grafana'],'linear-gradient(135deg,#2a1846,#e8577a)','守'],['Hikari UI','A themeable component library with accessible primitives and docs.',['TypeScript','Storybook','CSS'],'linear-gradient(135deg,#ffc24b,#ff7a45)','光'],['Shadow Deploy','One-command preview environments for every pull request.',['Docker','GitHub Actions','AWS'],'linear-gradient(135deg,#1b0e22,#6b2a6e)','影'],['Pixel Ronin','A fast browser action game with hand-tuned physics and pixel art.',['Canvas','TypeScript','Web Audio'],'linear-gradient(135deg,#e8384f,#6b2a6e)','侍']];const episodePrefix=t('episodes.episodePrefix');$('#eps').innerHTML=eps.map(([ttl,d,tags,g,k],i)=>`<article class="ep" tabindex="0"><div class="art" style="--g:${g}"><span class="glyph">${k}</span><span class="ttl">${ttl}</span><div class="glare"></div></div><div class="body"><div class="no">${episodePrefix} ${i+1}</div><h3>${ttl}</h3><p>${d}</p><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div></article>`).join('');}
 function renderArcs(){const arcs=[['Origin arc','First line of code','Curiosity about how websites worked turned into late nights of tutorials and broken builds.'],['Training arc','Learning the fundamentals','Algorithms, databases and the web stack, built one side project at a time.'],['Freelance arc','Shipping for real clients','Sites, apps and APIs for real people with real deadlines.'],['Current arc','Building everything','Full-stack products from idea to launch. The next chapter is still being written.']];$('#arcs').innerHTML=arcs.map(([a,ttl,d])=>`<div class="arc"><b>${a}</b><h3>${ttl}</h3><p>${d}</p></div>`).join('');}
 $('#lang').addEventListener('click',()=>{setLang(lang==='en'?'fr':'en');});
@@ -318,10 +318,10 @@ updateUI();
 /* data */
 const bars=t('bars');
 const groups=[
- ['Frontend','攻',['React','Next.js','TypeScript','Vue','Tailwind','Three.js']],
- ['Back end','守',['Node.js','Python','Go','REST','GraphQL','WebSockets']],
- ['Data','記',['PostgreSQL','MongoDB','Redis','Prisma','Firebase']],
- ['Mobile','速',['React Native','Flutter','Expo','PWA']],
+ ['Frontend','攻',['JavaScript','HTML5 & CSS3','Laravel & PHP','Vue','Tailwind','React']],
+ ['Back end','守',['C# & Java','Python3','SQL','REST','GraphQL','Node.js']],
+ ['Data','記',['SQL','PostgreSQL','MongoDB','Redis','Firebase']],
+ ['Mobile','速',['Android','React Native','Flutter','Expo','PWA']],
  ['DevOps','鋼',['Docker','Linux','CI/CD','AWS','Nginx']],
  ['Tools','術',['Git','Figma','Vite','Jest','Playwright']]];
 const eps=[
@@ -342,7 +342,6 @@ $('#groups').innerHTML=groups.map(([n,k,a])=>`<div class="grp"><h3>${n}<span>${k
 const all=groups.flatMap(g=>g[2]);
 const rib=all.map(x=>`<span>${x}</span><i>✦</i>`).join('');
 $('#rib').innerHTML=rib+rib;
-$('#eps').innerHTML=eps.map(([t,d,tags,g,k],i)=>`<article class="ep" tabindex="0"><div class="art" style="--g:${g}"><span class="glyph">${k}</span><span class="ttl">${t}</span><div class="glare"></div></div><div class="body"><div class="no">${t('episodes.episodePrefix')} ${i+1}</div><h3>${t}</h3><p>${d}</p><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div></article>`).join('');
 $('#arcs').innerHTML=arcs.map(([a,t,d])=>`<div class="arc"><b>${a}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 /* scene generation */
