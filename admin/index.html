@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portfolio dashboard</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#1a0f1f;--deep:#120a17;--panel:#1f1226;--line:rgba(255,179,201,.16);--sak:#ff5d8f;--sak2:#ffb3c9;--sun:#ffc24b;--teal:#3fd0c9;--red:#e8384f;--txt:#fbeef2;--mute:#cdb3c2;
+--d:'Dela Gothic One',Impact,system-ui,sans-serif;--b:'Zen Kaku Gothic New',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--txt);font:16px/1.5 var(--b);min-height:100vh}
+a{color:var(--sak2)}
+h1,h2,h3{font-family:var(--d);font-weight:400;margin:0;line-height:1.15}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);background:rgba(18,10,23,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.seal{width:40px;height:40px;border-radius:10px;background:var(--red);display:grid;place-items:center;transform:rotate(-6deg);box-shadow:inset 0 0 0 3px #fff4f6,inset 0 0 0 5px var(--red);flex:none;overflow:hidden}
+.seal img{width:36px;height:36px;display:block}
+.top h1{font-size:20px}
+.top .sp{flex:1}
+.top .who{font:500 13px var(--m);color:var(--mute)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--sak);background:transparent;color:var(--txt);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--sun)}
+.btn.p{background:var(--sak);color:var(--ink);box-shadow:4px 4px 0 var(--red)}
+.btn.p:hover{box-shadow:6px 6px 0 var(--sun)}
+.btn.s{min-height:34px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.danger{border-color:#ff6b6b;color:#ffb0b0}
+.btn.icon{width:34px;padding:0}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* login */
+.login{max-width:420px;margin:12vh auto 0;padding:32px;background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:8px 8px 0 var(--red)}
+.login h2{font-size:30px;margin-bottom:6px}
+.login p{color:var(--mute);margin:0 0 22px}
+.login .btn{width:100%;margin-top:8px}
+.notice{padding:14px 16px;border-radius:14px;background:rgba(255,194,75,.1);border:1px solid rgba(255,194,75,.4);color:#ffe2a6;font-size:15px}
+.notice code{font:500 13px var(--m);background:rgba(0,0,0,.3);padding:2px 6px;border-radius:6px;word-break:break-all}
+.notice pre{font:500 13px var(--m);background:rgba(0,0,0,.35);padding:10px 12px;border-radius:10px;white-space:pre-wrap;word-break:break-all;margin:10px 0 0}
+
+/* layout */
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 80px}
+.tabs{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px;align-self:start}
+.tabs button{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 14px;border-radius:12px;border:0;background:transparent;cursor:pointer;font-weight:700;color:var(--mute)}
+.tabs button span{font-family:var(--b);color:var(--sak);width:1.2em;text-align:center}
+.tabs button:hover{background:rgba(255,255,255,.06);color:var(--txt)}
+.tabs button[aria-selected="true"]{background:var(--sak);color:var(--ink)}
+.tabs button[aria-selected="true"] span{color:var(--ink)}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.tabs{position:static;flex-direction:row;flex-wrap:wrap}}
+
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head h2{font-size:clamp(28px,4vw,40px)}
+.head p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+
+/* cards & fields */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px;margin-bottom:18px}
+.card>header{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.card>header h3{font-size:19px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card>header .no{font:600 13px var(--m);color:var(--sak)}
+.dirty{font:600 12px var(--m);color:var(--sun);border:1px solid rgba(255,194,75,.5);border-radius:999px;padding:2px 8px}
+.card.hidden-row{opacity:.6}
+.pill{font:600 12px var(--m);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.fields .full{grid-column:1/-1}
+@media (max-width:640px){.fields{grid-template-columns:1fr}}
+.group-title{grid-column:1/-1;font:600 13px var(--m);color:var(--sak);text-transform:uppercase;letter-spacing:.06em;margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
+.group-title:first-child{margin-top:0;padding-top:0;border-top:0}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--mute)}
+label.f small{font-weight:400}
+input[type=text],input[type=email],input[type=url],input[type=password],input[type=number],textarea{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(255,179,201,.25);background:var(--deep);color:var(--txt);font-weight:400}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{border-color:var(--sak);outline:none}
+.check{flex-direction:row!important;align-items:center;gap:10px!important;color:var(--txt)!important}
+.check input{width:20px;height:20px;accent-color:var(--sak)}
+.colorrow{display:flex;gap:8px;align-items:center}
+.colorrow input[type=color]{width:44px;height:40px;padding:2px;border-radius:10px;border:1.5px solid rgba(255,179,201,.25);background:var(--deep);cursor:pointer}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-radius:10px;border:1.5px solid rgba(255,179,201,.25);background:var(--deep);min-height:46px}
+.chips:focus-within{border-color:var(--sak)}
+.chip{display:inline-flex;align-items:center;gap:4px;font:600 13px var(--m);background:#2b1834;border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px;color:var(--txt)}
+.chip button{border:0;background:transparent;color:var(--mute);cursor:pointer;width:22px;height:22px;border-radius:50%;line-height:1}
+.chip button:hover{background:var(--sak);color:var(--ink)}
+.chips input{flex:1;min-width:120px;border:0!important;background:transparent!important;padding:4px!important}
+
+/* image / file */
+.media{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.media img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#000}
+.swatch{width:100%;aspect-ratio:16/5;border-radius:12px;display:grid;place-items:center;font:22px var(--d);color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.35);overflow:hidden;background-size:cover;background-position:center}
+
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.empty{color:var(--mute);text-align:center;padding:40px 10px;border:2px dashed var(--line);border-radius:20px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:12px;background:var(--teal);color:var(--ink);font-weight:700;transition:opacity .2s,transform .2s;z-index:50;max-width:min(90vw,560px)}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#toast.err{background:#ff6b6b}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="seal" href="../" title="View the site"><img src="../assets/logo-seal.png" alt="" width="36" height="36"></a>
+  <h1>Portfolio dashboard</h1>
+  <div class="sp"></div>
+  <span class="who" id="who"></span>
+  <a class="btn s" href="../" target="_blank" rel="noopener">View site ↗</a>
+  <button class="btn s" id="signout" hidden>Sign out</button>
+</div>
+
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../config.js"></script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BUCKET = 'portfolio';
+
+let toastTimer;
+function toast(msg, err = false) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'on' + (err ? ' err' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = '', err ? 6000 : 2500);
+}
+
+const CFG = window.PORTFOLIO_CONFIG || {};
+if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) {
+  app.innerHTML = `<div class="login"><h2>Almost there</h2><p>The dashboard isn't connected to a database yet.</p>
+    <div class="notice">Open <code>config.js</code> at the root of the site and paste your Supabase <b>Project URL</b> and <b>anon / publishable key</b> (Supabase → Project Settings → API). See <code>supabase/README.md</code> for the full setup.</div></div>`;
+  throw new Error('config.js is not filled in');
+}
+const sb = createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
+
+/* ── what can be edited ───────────────────────────────────────────────── */
+// field: [key, label, type, options]   types: text, textarea, number, url, email, tags, bool, color, image, file
+const PROFILE = [
+  {group: 'Hero'},
+  ['first_name', 'First name'], ['last_name', 'Last name'],
+  ['roles_en', 'Typewriter words (EN)', 'tags', {hint: 'Shown after “I build …”. Press Enter after each one.', full: true}],
+  ['roles_fr', 'Typewriter words (FR)', 'tags', {hint: 'Shown after “Je construis …”.', full: true}],
+  {group: 'About me'},
+  ['title_en', 'Heading (EN)'], ['title_fr', 'Heading (FR)'],
+  ['bio_en', 'Bio (EN)', 'textarea', {full: true}], ['bio_fr', 'Bio (FR)', 'textarea', {full: true}],
+  {group: 'Profile card'},
+  ['level', 'Level badge'], [null],
+  ['class_en', 'Class (EN)'], ['class_fr', 'Class (FR)'],
+  ['element_en', 'Element (EN)'], ['element_fr', 'Element (FR)'],
+  ['special_move_en', 'Special move (EN)'], ['special_move_fr', 'Special move (FR)'],
+  ['status_en', 'Status (EN)'], ['status_fr', 'Status (FR)'],
+  {group: 'Contact'},
+  ['email', 'Email', 'email'], [null],
+  ['contact_desc_en', 'Contact text (EN)', 'textarea'], ['contact_desc_fr', 'Contact text (FR)', 'textarea'],
+  ['github_url', 'GitHub URL', 'url'], ['linkedin_url', 'LinkedIn URL', 'url'],
+  ['twitter_url', 'X / Twitter URL', 'url', {hint: 'Leave empty to hide the link.'}], [null],
+  {group: 'Résumé'},
+  ['resume_url', 'Résumé PDF', 'file', {accept: 'application/pdf', folder: 'resume', full: true, hint: 'Upload a new PDF to replace it. Empty = the resume.pdf that ships with the site.'}],
+];
+
+const LISTS = {
+  bars: {
+    table: 'stat_bars', icon: '力', title: 'Stats', blurb: 'The bars under your bio on the About section. Values go from 0 to 100.',
+    name: r => r.label_en, blank: {label_en: 'New stat', value: 50},
+    fields: [['label_en', 'Label (EN)'], ['label_fr', 'Label (FR)'], ['value', 'Value (0–100)', 'number', {min: 0, max: 100}]],
+  },
+  groups: {
+    table: 'skill_groups', icon: '攻', title: 'Skills', blurb: 'The cards in “The arsenal”. Every skill also scrolls in the ribbon below them.',
+    name: r => r.name_en, blank: {name_en: 'New group', skills: []},
+    fields: [['name_en', 'Group name (EN)'], ['name_fr', 'Group name (FR)'], ['glyph', 'Symbol', 'text', {hint: 'One kanji or character, shown in the corner.'}], [null],
+      ['skills', 'Skills', 'tags', {full: true, hint: 'Type a skill and press Enter.'}]],
+  },
+  projects: {
+    table: 'projects', icon: '速', title: 'Projects', blurb: 'Your episodes. A new website you built goes here: add it, fill it in, save. Untick “Show on site” to keep a draft hidden.',
+    name: r => r.title, blank: {title: 'New project', tags: [], published: false, color_from: '#ff5d8f', color_to: '#ffc24b'},
+    preview: true,
+    fields: [['title', 'Title'], ['published', 'Show on site', 'bool'],
+      ['description_en', 'Description (EN)', 'textarea'], ['description_fr', 'Description (FR)', 'textarea'],
+      ['tags', 'Tech used', 'tags', {full: true}],
+      ['project_url', 'Live site URL', 'url'], ['repo_url', 'Source code URL', 'url'],
+      ['image_url', 'Cover image', 'image', {accept: 'image/*', folder: 'projects', full: true, hint: 'Optional. Without one, the card uses the two colours below.'}],
+      ['color_from', 'Colour 1', 'color'], ['color_to', 'Colour 2', 'color'],
+      ['glyph', 'Symbol', 'text', {hint: 'A big faded kanji in the card corner.'}]],
+  },
+  arcs: {
+    table: 'story_arcs', icon: '記', title: 'Story', blurb: 'Your timeline in “Story arcs”, from first to latest.',
+    name: r => r.title_en, blank: {label_en: 'New arc', title_en: 'New chapter'},
+    fields: [['label_en', 'Arc name (EN)'], ['label_fr', 'Arc name (FR)'], ['title_en', 'Title (EN)'], ['title_fr', 'Title (FR)'],
+      ['text_en', 'Text (EN)', 'textarea'], ['text_fr', 'Text (FR)', 'textarea']],
+  },
+};
+const TABS = [['profile', '人', 'Profile & about'], ...Object.entries(LISTS).map(([k, v]) => [k, v.icon, v.title])];
+
+/* ── field rendering ──────────────────────────────────────────────────── */
+function fieldHTML(f, val) {
+  if (f.group) return `<div class="group-title">${esc(f.group)}</div>`;
+  const [key, label, type = 'text', o = {}] = f;
+  if (!key) return '<div></div>';
+  const cls = o.full ? ' full' : '';
+  const hint = o.hint ? `<small>${esc(o.hint)}</small>` : '';
+  const id = 'f_' + key + '_' + Math.random().toString(36).slice(2, 7);
+  switch (type) {
+    case 'textarea':
+      return `<label class="f${cls}" for="${id}">${esc(label)}${hint}<textarea id="${id}" data-k="${key}">${esc(val)}</textarea></label>`;
+    case 'bool':
+      return `<label class="f check${cls}"><input type="checkbox" data-k="${key}" data-type="bool" ${val ? 'checked' : ''}>${esc(label)}</label>`;
+    case 'tags':
+      return `<div class="f${cls}"><label class="f" for="${id}">${esc(label)}${hint}</label><div class="chips" data-k="${key}" data-type="tags">${(val || []).map(chip).join('')}<input id="${id}" type="text" placeholder="Add…" aria-label="Add to ${esc(label)}"></div></div>`;
+    case 'color':
+      return `<label class="f${cls}" for="${id}">${esc(label)}<span class="colorrow"><input type="color" value="${esc(val || '#ff5d8f')}" data-mirror="${id}"><input id="${id}" type="text" data-k="${key}" value="${esc(val)}" pattern="#[0-9a-fA-F]{3,8}"></span></label>`;
+    case 'image':
+    case 'file':
+      return `<div class="f${cls}"><label class="f" for="${id}">${esc(label)}${hint}</label><div class="media">${type === 'image' ? `<img alt="" src="${esc(val)}" ${val ? '' : 'hidden'}>` : ''}
+        <input id="${id}" type="url" data-k="${key}" value="${esc(val)}" placeholder="https://…" style="flex:1;min-width:200px">
+        <label class="btn s">Upload…<input type="file" accept="${esc(o.accept || '*/*')}" data-upload="${o.folder}" hidden></label>
+        ${val ? `<a class="btn s" href="${esc(val)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div></div>`;
+    default:
+      return `<label class="f${cls}" for="${id}">${esc(label)}${hint}<input id="${id}" type="${type}" data-k="${key}" value="${esc(val)}" ${o.min != null ? `min="${o.min}" max="${o.max}"` : ''}></label>`;
+  }
+}
+const chip = v => `<span class="chip" data-v="${esc(v)}">${esc(v)}<button type="button" aria-label="Remove ${esc(v)}">×</button></span>`;
+
+function readForm(root, fields) {
+  const out = {};
+  for (const f of fields) {
+    if (f.group || !f[0]) continue;
+    const [key, , type = 'text'] = f;
+    const el = root.querySelector(`[data-k="${key}"]`);
+    if (type === 'bool') out[key] = el.checked;
+    else if (type === 'tags') out[key] = [...el.querySelectorAll('.chip')].map(c => c.dataset.v);
+    else if (type === 'number') out[key] = el.value === '' ? 0 : Math.round(+el.value);
+    else out[key] = el.value.trim() === '' ? null : el.value.trim();
+  }
+  return out;
+}
+
+// shared behaviour for chips, colour pickers, uploads and the "unsaved" badge
+function wire(root, onDirty) {
+  root.addEventListener('input', e => {
+    const m = e.target.dataset.mirror;
+    if (m) document.getElementById(m).value = e.target.value;
+    if (e.target.matches('[data-k][type=text]') && e.target.previousElementSibling?.type === 'color' && /^#[0-9a-f]{6}$/i.test(e.target.value)) e.target.previousElementSibling.value = e.target.value;
+    onDirty();
+  });
+  root.addEventListener('change', onDirty);
+  root.addEventListener('keydown', e => {
+    const box = e.target.closest('.chips');
+    if (!box || e.target.tagName !== 'INPUT') return;
+    if ((e.key === 'Enter' || e.key === ',') && e.target.value.trim()) {
+      e.preventDefault();
+      for (const v of e.target.value.split(',').map(s => s.trim()).filter(Boolean)) e.target.insertAdjacentHTML('beforebegin', chip(v));
+      e.target.value = ''; onDirty();
+    } else if (e.key === 'Enter') e.preventDefault();
+    else if (e.key === 'Backspace' && !e.target.value) { e.target.previousElementSibling?.remove(); onDirty(); }
+  });
+  root.addEventListener('focusout', e => { // keep a typed skill even if Enter wasn't pressed
+    const box = e.target.closest('.chips');
+    if (box && e.target.tagName === 'INPUT' && e.target.value.trim()) e.target.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
+  });
+  root.addEventListener('click', e => {
+    const x = e.target.closest('.chip button');
+    if (x) { x.parentElement.remove(); onDirty(); }
+    const box = e.target.closest('.chips');
+    if (box && e.target === box) box.querySelector('input').focus();
+  });
+  root.addEventListener('change', async e => {
+    const folder = e.target.dataset.upload;
+    if (!folder || !e.target.files[0]) return;
+    const file = e.target.files[0], media = e.target.closest('.media');
+    const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const path = `${folder}/${Date.now()}-${file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}.${ext}`;
+    toast('Uploading…');
+    const { error } = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+    e.target.value = '';
+    if (error) return toast('Upload failed: ' + error.message, true);
+    const url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    media.querySelector('[data-k]').value = url;
+    const img = media.querySelector('img'); if (img) { img.src = url; img.hidden = false; }
+    onDirty(); toast('Uploaded. Click Save to keep it.');
+  });
+}
+
+/* ── profile tab ──────────────────────────────────────────────────────── */
+async function showProfile(panel) {
+  const { data, error } = await sb.from('profile').select('*').eq('id', 1).maybeSingle();
+  if (error) return panel.innerHTML = errorBox(error);
+  const row = data || {};
+  panel.innerHTML = `<div class="head"><div><h2>Profile & about</h2><p>Your name, bio, profile card, contact details and résumé. Every text has an English and a French version; an empty French field shows the English one.</p></div></div>
+    <form class="card" id="pform"><header><h3>${esc([row.first_name, row.last_name].filter(Boolean).join(' ') || 'Your profile')}</h3><span class="dirty" hidden>Unsaved</span></header>
+    <div class="fields">${PROFILE.map(f => fieldHTML(f, f.group ? null : row[f[0]])).join('')}</div>
+    <div class="actions"><button class="btn p" type="submit">Save profile</button></div></form>`;
+  const form = $('#pform'), badge = form.querySelector('.dirty');
+  wire(form, () => badge.hidden = false);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('[type=submit]'); btn.disabled = true;
+    const values = readForm(form, PROFILE);
+    values.roles_en ??= []; values.roles_fr ??= [];
+    for (const k of ['first_name', 'last_name', 'level']) values[k] ??= '';
+    const { error } = await sb.from('profile').upsert({ id: 1, ...values, updated_at: new Date().toISOString() });
+    btn.disabled = false;
+    if (error) return toast('Could not save: ' + error.message, true);
+    badge.hidden = true; toast('Profile saved. Refresh the site to see it.');
+  });
+}
+
+/* ── list tabs (stats, skills, projects, story) ───────────────────────── */
+async function showList(panel, key) {
+  const L = LISTS[key];
+  const { data: rows, error } = await sb.from(L.table).select('*').order('position').order('id');
+  if (error) return panel.innerHTML = errorBox(error);
+  panel.innerHTML = `<div class="head"><div><h2>${esc(L.title)}</h2><p>${esc(L.blurb)}</p></div><button class="btn p" id="add">+ Add ${esc(L.title.toLowerCase().replace(/s$/, ''))}</button></div>
+    <div id="rows">${rows.length ? '' : `<div class="empty">Nothing here yet. Use “Add” to create the first one.</div>`}</div>`;
+  const list = $('#rows');
+  rows.forEach((r, i) => list.append(rowCard(L, r, i, rows)));
+  $('#add').addEventListener('click', async () => {
+    const position = rows.reduce((m, r) => Math.max(m, r.position || 0), 0) + 1;
+    const { error } = await sb.from(L.table).insert({ ...L.blank, position });
+    if (error) return toast('Could not add: ' + error.message, true);
+    await showList(panel, key);
+    list.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('#rows').lastElementChild?.querySelector('input,textarea')?.focus();
+  });
+  async function move(i, dir) {
+    const a = rows[i], b = rows[i + dir];
+    if (!b) return;
+    // re-number everything so ties from manual edits don't get in the way
+    const order = rows.slice(); order[i] = b; order[i + dir] = a;
+    const results = await Promise.all(order.map((r, n) => sb.from(L.table).update({ position: n + 1 }).eq('id', r.id)));
+    const bad = results.find(r => r.error);
+    if (bad) return toast('Could not reorder: ' + bad.error.message, true);
+    showList(panel, key);
+  }
+  list.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-act]'); if (!btn) return;
+    const card = btn.closest('.card'), i = +card.dataset.i, r = rows[i];
+    if (btn.dataset.act === 'up') move(i, -1);
+    if (btn.dataset.act === 'down') move(i, 1);
+    if (btn.dataset.act === 'del') {
+      if (!confirm(`Delete “${L.name(r) || 'this item'}”? This can't be undone.`)) return;
+      const { error } = await sb.from(L.table).delete().eq('id', r.id);
+      if (error) return toast('Could not delete: ' + error.message, true);
+      toast('Deleted.'); showList(panel, key);
+    }
+  });
+  list.addEventListener('submit', async e => {
+    e.preventDefault();
+    const card = e.target, r = rows[+card.dataset.i], btn = card.querySelector('[type=submit]');
+    const values = readForm(card, L.fields);
+    if ('value' in values) values.value = Math.max(0, Math.min(100, values.value));
+    if ('color_from' in values) { values.color_from ??= '#ff5d8f'; values.color_to ??= '#ffc24b'; }
+    btn.disabled = true;
+    const { data, error } = await sb.from(L.table).update(values).eq('id', r.id).select().single();
+    btn.disabled = false;
+    if (error) return toast('Could not save: ' + error.message, true);
+    Object.assign(r, data);
+    card.querySelector('.dirty').hidden = true;
+    card.querySelector('h3').textContent = L.name(r) || 'Untitled';
+    card.classList.toggle('hidden-row', r.published === false);
+    toast('Saved. Refresh the site to see it.');
+  });
+}
+
+function rowCard(L, r, i, rows) {
+  const form = document.createElement('form');
+  form.className = 'card' + (r.published === false ? ' hidden-row' : '');
+  form.dataset.i = i;
+  form.innerHTML = `<header><span class="no">#${i + 1}</span><h3>${esc(L.name(r) || 'Untitled')}</h3><span class="dirty" hidden>Unsaved</span>
+      ${r.published === false ? '<span class="pill">Hidden</span>' : ''}
+      <button type="button" class="btn s icon" data-act="up" title="Move up" aria-label="Move up" ${i === 0 ? 'disabled' : ''}>↑</button>
+      <button type="button" class="btn s icon" data-act="down" title="Move down" aria-label="Move down" ${i === rows.length - 1 ? 'disabled' : ''}>↓</button></header>
+    ${L.preview ? `<div class="swatch"></div>` : ''}
+    <div class="fields" style="margin-top:${L.preview ? 16 : 0}px">${L.fields.map(f => fieldHTML(f, f[0] ? r[f[0]] : null)).join('')}</div>
+    <div class="actions"><button type="button" class="btn s danger" data-act="del">Delete</button><button class="btn p" type="submit">Save</button></div>`;
+  const badge = form.querySelector('.dirty');
+  const paint = () => {
+    const sw = form.querySelector('.swatch'); if (!sw) return;
+    const v = readForm(form, L.fields), ok = c => /^#[0-9a-f]{3,8}$/i.test(c || '');
+    const g = `linear-gradient(135deg,${ok(v.color_from) ? v.color_from : '#ff5d8f'},${ok(v.color_to) ? v.color_to : '#ffc24b'})`;
+    sw.style.background = v.image_url ? `url("${encodeURI(v.image_url)}") center/cover, ${g}` : g;
+    sw.textContent = v.title || '';
+  };
+  wire(form, () => { badge.hidden = false; paint(); });
+  queueMicrotask(paint);
+  return form;
+}
+
+const errorBox = e => `<div class="notice"><b>Couldn't load this from Supabase.</b> ${esc(e.message)}<br>Check that you ran <code>supabase/schema.sql</code> and that config.js points to the right project.</div>`;
+
+/* ── auth & navigation ────────────────────────────────────────────────── */
+function showLogin(msg = '') {
+  $('#signout').hidden = true; $('#who').textContent = '';
+  app.innerHTML = `<form class="login" id="login"><h2>Sign in</h2><p>Only you can edit the portfolio.</p>
+    ${msg ? `<div class="notice" style="margin-bottom:16px">${msg}</div>` : ''}
+    <div class="fields" style="grid-template-columns:1fr">
+      <label class="f">Email<input type="email" name="email" autocomplete="username" required></label>
+      <label class="f">Password<input type="password" name="password" autocomplete="current-password" required></label>
+    </div><button class="btn p" type="submit" style="margin-top:20px">Sign in</button></form>`;
+  $('#login').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(e.target), btn = e.target.querySelector('button'); btn.disabled = true;
+    const { error } = await sb.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') });
+    btn.disabled = false;
+    if (error) toast(error.message, true);
+  });
+}
+
+async function showDashboard(user) {
+  const { data: admin, error } = await sb.from('admins').select('user_id').eq('user_id', user.id).maybeSingle();
+  $('#signout').hidden = false; $('#who').textContent = user.email;
+  if (error || !admin) {
+    app.innerHTML = `<div class="login"><h2>Not an admin yet</h2><p>You're signed in, but this account can't edit the portfolio.</p>
+      <div class="notice">${error ? esc(error.message) + '<br>Did you run <code>supabase/schema.sql</code>?' : `Run this once in the Supabase SQL editor, then reload this page:<pre>insert into public.admins (user_id) values ('${esc(user.id)}');</pre>`}</div></div>`;
+    return;
+  }
+  app.innerHTML = `<div class="shell"><nav class="tabs" role="tablist">${TABS.map(([k, ic, t]) => `<button role="tab" data-tab="${k}" aria-selected="false"><span>${ic}</span>${esc(t)}</button>`).join('')}</nav><section id="panel"></section></div>`;
+  const panel = $('#panel');
+  const open = async k => {
+    if (!TABS.some(t => t[0] === k)) k = 'profile';
+    if (panel.querySelector('.dirty:not([hidden])') && !confirm('You have unsaved changes. Leave this tab anyway?')) return;
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === k));
+    history.replaceState(null, '', '#' + k);
+    panel.innerHTML = '<p style="color:var(--mute)">Loading…</p>';
+    k === 'profile' ? await showProfile(panel) : await showList(panel, k);
+  };
+  document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) open(b.dataset.tab); });
+  open(location.hash.slice(1));
+}
+
+addEventListener('beforeunload', e => { if (document.querySelector('.dirty:not([hidden])')) e.preventDefault(); });
+$('#signout').addEventListener('click', () => sb.auth.signOut());
+
+let current;   // undefined until Supabase reports the first session
+sb.auth.onAuthStateChange((_event, session) => {
+  const id = session?.user?.id || null;
+  if (id === current) return;   // token refreshes don't re-render the page
+  current = id;
+  setTimeout(() => session ? showDashboard(session.user) : showLogin(), 0);
+});
+</script>
+</body>
+</html>

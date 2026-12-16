@@ -26,6 +26,11 @@ h2{font-size:clamp(34px,5vw,56px)}
 .wrap{max-width:1240px;margin:0 auto}
 .kicker{font-size:15px;font-weight:700;color:var(--sak);margin-bottom:10px}
 .sample{font-size:13px;opacity:.7;margin-top:18px}
+.resume-btn{margin-top:22px}
+body.live .sample{display:none}
+.ep .plinks{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}
+.ep .plinks a{font:600 14px var(--m);color:var(--sak2);text-decoration:none;border-bottom:2px solid rgba(255,93,143,.45)}
+.ep .plinks a:hover{color:var(--sun);border-color:var(--sun)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
 
 /* nav */
@@ -219,7 +224,7 @@ footer{background:var(--deep);color:var(--mute);text-align:center;padding:22px 1
 
   <div class="hi">
     <div class="hello" data-i18n="hero.greeting">// konnichiwa, world</div>
-    <h1>Rusty<br>Mabiala</h1>
+    <h1 id="heroName">Rusty<br>Mabiala</h1>
     <div class="role" data-i18n="hero.rolePrefix">I build <span id="tw">web apps.</span><span class="caret"></span></div>
     <div class="cta">
       <a class="btn p" href="#episodes" data-i18n="hero.cta1">Watch the episodes</a>
@@ -232,20 +237,21 @@ footer{background:var(--deep);color:var(--mute);text-align:center;padding:22px 1
 <section id="about" class="band">
   <div class="wrap stat">
     <div class="card" id="pcard">
-      <span class="lv">Lv. 99</span>
+      <span class="lv" id="pLevel">Lv. 99</span>
       <svg viewBox="0 0 400 300" aria-hidden="true">
         <rect width="400" height="300" fill="#6b2a6e"/><circle cx="290" cy="120" r="80" fill="#ffc24b"/><rect x="0" y="200" width="400" height="100" fill="#3a1840"/>
         <g fill="#1b0e22"><path d="M140 300 C136 220 160 176 200 170 C240 176 264 220 260 300 Z"/><circle cx="200" cy="130" r="44"/><path d="M152 138 Q154 76 200 78 Q246 76 248 138 Q240 176 200 178 Q160 176 152 138 Z"/></g>
         <path d="M150 126 A50 50 0 0 1 250 126" fill="none" stroke="#ff5d8f" stroke-width="9"/><rect x="140" y="116" width="20" height="34" rx="7" fill="#ff5d8f"/><rect x="240" y="116" width="20" height="34" rx="7" fill="#ff5d8f"/>
         <g fill="#ffb3c9"><circle cx="40" cy="40" r="6"/><circle cx="90" cy="70" r="4"/><circle cx="350" cy="230" r="5"/><circle cx="60" cy="240" r="4"/></g>
       </svg>
-      <dl><dt data-i18n="about.class">Class</dt><dd>Full-stack developer</dd><dt data-i18n="about.element">Element</dt><dd>Code and coffee</dd><dt data-i18n="about.specialMove">Special move</dt><dd>Idea to shipped product</dd><dt data-i18n="about.status">Status</dt><dd style="color:var(--teal)" data-i18n="about.statusOpen">Open to new quests</dd></dl>
+      <dl><dt data-i18n="about.class">Class</dt><dd id="pClass">Full-stack developer</dd><dt data-i18n="about.element">Element</dt><dd id="pElement">Code and coffee</dd><dt data-i18n="about.specialMove">Special move</dt><dd id="pMove">Idea to shipped product</dd><dt data-i18n="about.status">Status</dt><dd id="pStatus" style="color:var(--teal)" data-i18n="about.statusOpen">Open to new quests</dd></dl>
     </div>
     <div class="bio">
       <div class="kicker" data-i18n="about.kicker">Character profile</div>
       <h2 data-s data-i18n="about.title">The developer who builds more or less everything</h2>
       <p data-i18n="about.bio">As an experienced and motivated full-stack developer with a background in Application Development from Cape Peninsula University of Technology (CPUT), I bring proven expertise in designing, developing, and maintaining scalable software solutions. I am passionate about continuous learning and committed to leveraging my technical skills and industry experience to deliver high-quality results. I thrive in collaborative environments and am eager to contribute to the success of your software development team.</p>
       <div class="bars" id="bars"></div>
+      <a class="btn p resume-btn" id="aboutResume" href="resume.pdf" download data-i18n="about.resume">Download my resume</a>
       <div class="sample" data-i18n="about.sample">Sample profile text and stats, to be replaced with yours.</div>
     </div>
   </div>
@@ -284,7 +290,7 @@ footer{background:var(--deep);color:var(--mute);text-align:center;padding:22px 1
     <h2 data-s data-i18n="contact.title">Join the party</h2>
     <p data-i18n="contact.desc">Got a product to build, a team that needs another player, or a wild idea? Send a message and let's write the next episode together.</p>
     <div class="mail"><span id="addr">rustymabiala150@gmail.com</span><button id="copy" data-i18n="contact.copy">Copy email</button></div>
-    <div class="socials"><a href="https://github.com/Adecel" rel="noopener" data-i18n="social.github">GitHub</a><a href="https://www.linkedin.com/in/adecelrusty-mabiala-2830aa1a8/" rel="noopener" data-i18n="social.linkedin">LinkedIn</a><a href="https://twitter.com" rel="noopener" data-i18n="social.twitter">X / Twitter</a><a href="resume.pdf" download data-i18n="social.resume">Résumé</a></div>
+    <div class="socials"><a id="sGithub" href="https://github.com/Adecel" rel="noopener" data-i18n="social.github">GitHub</a><a id="sLinkedin" href="https://www.linkedin.com/in/adecelrusty-mabiala-2830aa1a8/" rel="noopener" data-i18n="social.linkedin">LinkedIn</a><a id="sTwitter" href="https://twitter.com" rel="noopener" data-i18n="social.twitter">X / Twitter</a><a id="sResume" href="resume.pdf" download data-i18n="social.resume">Résumé</a></div>
     <div class="sample" data-i18n="contact.sample">Placeholder email and links.</div>
     <div class="tbc" data-i18n="contact.tbc">To be continued…<small>Next episode: your project</small></div>
   </div>
@@ -300,55 +306,84 @@ footer{background:var(--deep);color:var(--mute);text-align:center;padding:22px 1
   <form id="tform"><label for="tin">❯</label><input id="tin" autocomplete="off" spellcheck="false" aria-label="Command"></form>
 </div>
 
+<script src="config.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* i18n */
-const i18n={en:{nav:{about:'About',arsenal:'Arsenal',episodes:'Episodes',story:'Story',contact:'Contact'},hero:{greeting:'// konnichiwa, world',rolePrefix:'I build',roleSuffix:['web apps.','mobile apps.','APIs.','dev tools.','dashboards.','games.','more or less everything.'],cta1:'Watch the episodes',cta2:'Open the terminal',hint:'Move your cursor through the scene, click to shake the sakura, or press <kbd>`</kbd> for the terminal.'},about:{kicker:'Character profile',title:'The developer who builds more or less everything',class:'Class',element:'Element',specialMove:'Special move',status:'Status',statusOpen:'Open to new quests',bio:'I\'m a developer who likes owning the whole story: the interface people touch, the APIs behind it, the database underneath and the server it runs on. Web, mobile, back end, tooling, the odd game. If it runs on a screen, I want to build it.',sample:'Sample profile text and stats, to be replaced with yours.'},arsenal:{kicker:'Skill tree',title:'The arsenal'},episodes:{kicker:'Now streaming',title:'Episodes',desc:'Every project is an episode: a problem, a struggle, a final form. Hover a card to power it up.',sample:'Sample projects, to be swapped for your real work.',episodePrefix:'Episode'},story:{kicker:'The story so far',title:'Story arcs',sample:'Sample timeline, to be replaced with your journey.'},contact:{title:'Join the party',desc:'Got a product to build, a team that needs another player, or a wild idea? Send a message and let\'s write the next episode together.',copy:'Copy email',sample:'Placeholder email and links.',tbc:'To be continued…'},social:{github:'GitHub',linkedin:'LinkedIn',twitter:'X / Twitter',resume:'Résumé'},footer:{copyright:'© 2026 Rusty Mabiala · Handcrafted with code, sakura and too much coffee'},skills:{frontend:'Frontend',backend:'Back end',data:'Data',mobile:'Mobile',devops:'DevOps',tools:'Tools'},bars:[['Frontend',92],['Back end',88],['Mobile',80],['DevOps',74],['UI design',70]],terminal:{welcomeTitle:'portfolio-os v1.0',welcomeMsg:'ready. Type <span class="c">help</span> to begin.\nTip: try <span class="c">sudo hire-me</span>',help:'Commands\n  <span class="c">whoami</span>    who is this developer\n  <span class="c">skills</span>    list the arsenal\n  <span class="c">projects</span>  list the episodes\n  <span class="c">contact</span>   how to reach me\n  <span class="c">goto</span> &lt;section&gt;  about, arsenal, episodes, story, contact\n  <span class="c">sakura</span>    make it rain petals\n  <span class="c">clear</span>     clear the screen\n  <span class="c">exit</span>      close the terminal',whoami:'<span class="t">Rusty Mabiala</span>, full-stack developer.\nClass: builds more or less everything. Status: open to new quests.',skillsPrefix:'<span class="y">',skillsSuffix:'</span>',projectsPrefix:'<span class="c">ep',projectsMiddle:'</span> <span class="y">',projectsSuffix:'</span>',contactEmail:'email  <span class="t">',contactEmailEnd:'</span>\nor type <span class="c">goto contact</span>',sakuraMsg:'<span class="c">桜</span> sakura storm summoned.',sudoYes:'<span class="y">Permission granted.</span> Excellent choice. Opening contact…',sudoNo:'Nice try. Try <span class="c">sudo hire-me</span>.',gotoArrow:'→ ',gotoUsage:'Usage: goto about|arsenal|episodes|story|contact',lsOutput:'about/  arsenal/  episodes/  story/  contact/  secrets.txt',catSecretsMsg:'The real secret: console.log() still solves 80% of bugs.',catError:'cat: ',catNoFile:': no such file',commandNotFound:'command not found: ',commandNotFoundTip:'. Type <span class="c">help</span>.'}},fr:{nav:{about:'À propos',arsenal:'Arsenal',episodes:'Épisodes',story:'Histoire',contact:'Contact'},hero:{greeting:'// konnichiwa, world',rolePrefix:'Je construis',roleSuffix:['des applications web.','des applications mobiles.','des APIs.','des outils de développement.','des tableaux de bord.','des jeux.','plus ou moins tout.'],cta1:'Regarder les épisodes',cta2:'Ouvrir le terminal',hint:'Déplacez votre curseur dans la scène, cliquez pour secouer les sakura, ou appuyez sur <kbd>`</kbd> pour le terminal.'},about:{kicker:'Profil du personnage',title:'Le développeur qui construit plus ou moins tout',class:'Classe',element:'Élément',specialMove:'Coup spécial',status:'Statut',statusOpen:'Ouvert à de nouvelles quêtes',bio:'Je suis un développeur qui aime maîtriser toute l\'histoire : l\'interface que les gens touchent, les APIs derrière, la base de données en dessous et le serveur sur lequel elle s\'exécute. Web, mobile, back-end, outils, et même quelques jeux. Si ça s\'exécute sur un écran, je veux le construire.',sample:'Exemple de profil et de statistiques, à remplacer par les vôtres.'},arsenal:{kicker:'Arbre de compétences',title:'L\'arsenal'},episodes:{kicker:'Maintenant en diffusion',title:'Épisodes',desc:'Chaque projet est un épisode : un problème, une lutte, une forme finale. Survolez une carte pour l\'activer.',sample:'Exemples de projets, à remplacer par votre travail réel.',episodePrefix:'Épisode'},story:{kicker:'L\'histoire jusqu\'à présent',title:'Arcs narratifs',sample:'Exemple de chronologie, à remplacer par votre parcours.'},contact:{title:'Rejoignez l\'équipe',desc:'Vous avez un produit à construire, une équipe qui a besoin d\'un autre joueur, ou une idée folle ? Envoyez un message et écrivons le prochain épisode ensemble.',copy:'Copier l\'e-mail',sample:'E-mail et liens d\'espace réservé.',tbc:'À suivre…'},social:{github:'GitHub',linkedin:'LinkedIn',twitter:'X / Twitter',resume:'CV'},footer:{copyright:'© 2026 Rusty Mabiala · Artisanal avec du code, des sakura et trop de café'},skills:{frontend:'Frontend',backend:'Back-end',data:'Données',mobile:'Mobile',devops:'DevOps',tools:'Outils'},bars:[['Frontend',92],['Back-end',88],['Mobile',80],['DevOps',74],['Conception UI',70]],terminal:{welcomeTitle:'portfolio-os v1.0',welcomeMsg:'prêt. Tapez <span class="c">help</span> pour commencer.\nConseil : essayez <span class="c">sudo hire-me</span>',help:'Commandes\n  <span class="c">whoami</span>    qui est ce développeur\n  <span class="c">skills</span>    lister l\'arsenal\n  <span class="c">projects</span>  lister les épisodes\n  <span class="c">contact</span>   comment me contacter\n  <span class="c">goto</span> &lt;section&gt;  about, arsenal, episodes, story, contact\n  <span class="c">sakura</span>    faire tomber les pétales\n  <span class="c">clear</span>     effacer l\'écran\n  <span class="c">exit</span>      fermer le terminal',whoami:'<span class="t">Rusty Mabiala</span>, développeur full-stack.\nClasse : construit plus ou moins tout. Statut : ouvert à de nouvelles quêtes.',skillsPrefix:'<span class="y">',skillsSuffix:'</span>',projectsPrefix:'<span class="c">ep',projectsMiddle:'</span> <span class="y">',projectsSuffix:'</span>',contactEmail:'e-mail  <span class="t">',contactEmailEnd:'</span>\nou tapez <span class="c">goto contact</span>',sakuraMsg:'<span class="c">桜</span> tempête de sakura invoquée.',sudoYes:'<span class="y">Permission accordée.</span> Excellent choix. Ouverture du contact…',sudoNo:'Bonne tentative. Essayez <span class="c">sudo hire-me</span>.',gotoArrow:'→ ',gotoUsage:'Utilisation : goto about|arsenal|episodes|story|contact',lsOutput:'about/  arsenal/  episodes/  story/  contact/  secrets.txt',catSecretsMsg:'Le vrai secret : console.log() résout encore 80% des bugs.',catError:'cat : ',catNoFile:' : fichier non trouvé',commandNotFound:'commande introuvable : ',commandNotFoundTip:'. Tapez <span class="c">help</span>.'}}};
+const i18n={en:{nav:{about:'About',arsenal:'Arsenal',episodes:'Episodes',story:'Story',contact:'Contact'},hero:{greeting:'// konnichiwa, world',rolePrefix:'I build',roleSuffix:['web apps.','mobile apps.','APIs.','dev tools.','dashboards.','games.','more or less everything.'],cta1:'Watch the episodes',cta2:'Open the terminal',hint:'Move your cursor through the scene, click to shake the sakura, or press <kbd>`</kbd> for the terminal.'},about:{kicker:'Character profile',resume:'Download my résumé',title:'The developer who builds more or less everything',class:'Class',element:'Element',specialMove:'Special move',status:'Status',statusOpen:'Open to new quests',bio:'As an experienced and motivated full-stack developer with a background in Application Development from Cape Peninsula University of Technology (CPUT), I bring proven expertise in designing, developing, and maintaining scalable software solutions. I am passionate about continuous learning and committed to leveraging my technical skills and industry experience to deliver high-quality results. I thrive in collaborative environments and am eager to contribute to the success of your software development team.',sample:'Sample profile text and stats, to be replaced with yours.'},arsenal:{kicker:'Skill tree',title:'The arsenal'},episodes:{kicker:'Now streaming',title:'Episodes',desc:'Every project is an episode: a problem, a struggle, a final form. Hover a card to power it up.',sample:'Sample projects, to be swapped for your real work.',episodePrefix:'Episode',live:'Live site',code:'Source code'},story:{kicker:'The story so far',title:'Story arcs',sample:'Sample timeline, to be replaced with your journey.'},contact:{title:'Join the party',desc:'Got a product to build, a team that needs another player, or a wild idea? Send a message and let\'s write the next episode together.',copy:'Copy email',sample:'Placeholder email and links.',tbc:'To be continued…'},social:{github:'GitHub',linkedin:'LinkedIn',twitter:'X / Twitter',resume:'Résumé'},footer:{copyright:'© 2026 Rusty Mabiala · Handcrafted with code, sakura and too much coffee'},skills:{frontend:'Frontend',backend:'Back end',data:'Data',mobile:'Mobile',devops:'DevOps',tools:'Tools'},bars:[['Frontend',92],['Back end',88],['Mobile',80],['DevOps',74],['UI design',70]],terminal:{welcomeTitle:'portfolio-os v1.0',welcomeMsg:'ready. Type <span class="c">help</span> to begin.\nTip: try <span class="c">sudo hire-me</span>',help:'Commands\n  <span class="c">whoami</span>    who is this developer\n  <span class="c">skills</span>    list the arsenal\n  <span class="c">projects</span>  list the episodes\n  <span class="c">contact</span>   how to reach me\n  <span class="c">goto</span> &lt;section&gt;  about, arsenal, episodes, story, contact\n  <span class="c">sakura</span>    make it rain petals\n  <span class="c">clear</span>     clear the screen\n  <span class="c">exit</span>      close the terminal',whoami:'<span class="t">Rusty Mabiala</span>, full-stack developer.\nClass: builds more or less everything. Status: open to new quests.',skillsPrefix:'<span class="y">',skillsSuffix:'</span>',projectsPrefix:'<span class="c">ep',projectsMiddle:'</span> <span class="y">',projectsSuffix:'</span>',contactEmail:'email  <span class="t">',contactEmailEnd:'</span>\nor type <span class="c">goto contact</span>',sakuraMsg:'<span class="c">桜</span> sakura storm summoned.',sudoYes:'<span class="y">Permission granted.</span> Excellent choice. Opening contact…',sudoNo:'Nice try. Try <span class="c">sudo hire-me</span>.',gotoArrow:'→ ',gotoUsage:'Usage: goto about|arsenal|episodes|story|contact',lsOutput:'about/  arsenal/  episodes/  story/  contact/  secrets.txt',catSecretsMsg:'The real secret: console.log() still solves 80% of bugs.',catError:'cat: ',catNoFile:': no such file',commandNotFound:'command not found: ',commandNotFoundTip:'. Type <span class="c">help</span>.'}},fr:{nav:{about:'À propos',arsenal:'Arsenal',episodes:'Épisodes',story:'Histoire',contact:'Contact'},hero:{greeting:'// konnichiwa, world',rolePrefix:'Je construis',roleSuffix:['des applications web.','des applications mobiles.','des APIs.','des outils de développement.','des tableaux de bord.','des jeux.','plus ou moins tout.'],cta1:'Regarder les épisodes',cta2:'Ouvrir le terminal',hint:'Déplacez votre curseur dans la scène, cliquez pour secouer les sakura, ou appuyez sur <kbd>`</kbd> pour le terminal.'},about:{kicker:'Profil du personnage',resume:'Télécharger mon CV',title:'Le développeur qui construit plus ou moins tout',class:'Classe',element:'Élément',specialMove:'Coup spécial',status:'Statut',statusOpen:'Ouvert à de nouvelles quêtes',bio:'Développeur full-stack expérimenté et motivé, diplômé en développement d\'applications de la Cape Peninsula University of Technology (CPUT), j\'ai fait mes preuves dans la conception, le développement et la maintenance de solutions logicielles évolutives. Passionné par l\'apprentissage continu, je mets mes compétences techniques et mon expérience au service de résultats de grande qualité. J\'aime travailler en équipe et je suis prêt à contribuer au succès de votre équipe de développement.',sample:'Exemple de profil et de statistiques, à remplacer par les vôtres.'},arsenal:{kicker:'Arbre de compétences',title:'L\'arsenal'},episodes:{kicker:'Maintenant en diffusion',title:'Épisodes',desc:'Chaque projet est un épisode : un problème, une lutte, une forme finale. Survolez une carte pour l\'activer.',sample:'Exemples de projets, à remplacer par votre travail réel.',episodePrefix:'Épisode',live:'Site en ligne',code:'Code source'},story:{kicker:'L\'histoire jusqu\'à présent',title:'Arcs narratifs',sample:'Exemple de chronologie, à remplacer par votre parcours.'},contact:{title:'Rejoignez l\'équipe',desc:'Vous avez un produit à construire, une équipe qui a besoin d\'un autre joueur, ou une idée folle ? Envoyez un message et écrivons le prochain épisode ensemble.',copy:'Copier l\'e-mail',sample:'E-mail et liens d\'espace réservé.',tbc:'À suivre…'},social:{github:'GitHub',linkedin:'LinkedIn',twitter:'X / Twitter',resume:'CV'},footer:{copyright:'© 2026 Rusty Mabiala · Artisanal avec du code, des sakura et trop de café'},skills:{frontend:'Frontend',backend:'Back-end',data:'Données',mobile:'Mobile',devops:'DevOps',tools:'Outils'},bars:[['Frontend',92],['Back-end',88],['Mobile',80],['DevOps',74],['Conception UI',70]],terminal:{welcomeTitle:'portfolio-os v1.0',welcomeMsg:'prêt. Tapez <span class="c">help</span> pour commencer.\nConseil : essayez <span class="c">sudo hire-me</span>',help:'Commandes\n  <span class="c">whoami</span>    qui est ce développeur\n  <span class="c">skills</span>    lister l\'arsenal\n  <span class="c">projects</span>  lister les épisodes\n  <span class="c">contact</span>   comment me contacter\n  <span class="c">goto</span> &lt;section&gt;  about, arsenal, episodes, story, contact\n  <span class="c">sakura</span>    faire tomber les pétales\n  <span class="c">clear</span>     effacer l\'écran\n  <span class="c">exit</span>      fermer le terminal',whoami:'<span class="t">Rusty Mabiala</span>, développeur full-stack.\nClasse : construit plus ou moins tout. Statut : ouvert à de nouvelles quêtes.',skillsPrefix:'<span class="y">',skillsSuffix:'</span>',projectsPrefix:'<span class="c">ep',projectsMiddle:'</span> <span class="y">',projectsSuffix:'</span>',contactEmail:'e-mail  <span class="t">',contactEmailEnd:'</span>\nou tapez <span class="c">goto contact</span>',sakuraMsg:'<span class="c">桜</span> tempête de sakura invoquée.',sudoYes:'<span class="y">Permission accordée.</span> Excellent choix. Ouverture du contact…',sudoNo:'Bonne tentative. Essayez <span class="c">sudo hire-me</span>.',gotoArrow:'→ ',gotoUsage:'Utilisation : goto about|arsenal|episodes|story|contact',lsOutput:'about/  arsenal/  episodes/  story/  contact/  secrets.txt',catSecretsMsg:'Le vrai secret : console.log() résout encore 80% des bugs.',catError:'cat : ',catNoFile:' : fichier non trouvé',commandNotFound:'commande introuvable : ',commandNotFoundTip:'. Tapez <span class="c">help</span>.'}}};
 
+/* content: built in below, replaced by the Supabase database when config.js is filled in */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{u=String(u||'').trim();return /^(https?:\/\/|mailto:)/i.test(u)||/^[\w\-./]+$/.test(u)?u:''};
+const safeColor=(c,d)=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:d;
+const L=(o,k)=>(lang==='fr'&&o[k+'_fr'])||o[k+'_en']||'';
+const CFG=window.PORTFOLIO_CONFIG||{};const LIVE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
+let content={profile:null,
+ bars:[{label_en:'Frontend',label_fr:'Frontend',value:92},{label_en:'Back end',label_fr:'Back-end',value:88},{label_en:'Mobile',label_fr:'Mobile',value:80},{label_en:'DevOps',label_fr:'DevOps',value:74},{label_en:'UI design',label_fr:'Conception UI',value:70}],
+ groups:[
+  {name_en:'Frontend',name_fr:'Frontend',glyph:'攻',skills:['JavaScript','HTML5 & CSS3','TypeScript','Laravel & PHP','Vue','React']},
+  {name_en:'Back end',name_fr:'Back-end',glyph:'守',skills:['C# & .NET','Java','C & C++','Python3','SQL','REST','GraphQL','Node.js']},
+  {name_en:'Data',name_fr:'Données',glyph:'記',skills:['SQL','PostgreSQL','MongoDB','Redis','Firebase','Supabase']},
+  {name_en:'Mobile',name_fr:'Mobile',glyph:'速',skills:['Android','React Native','Flutter','Expo','PWA']},
+  {name_en:'DevOps',name_fr:'DevOps',glyph:'鋼',skills:['Docker','Linux','CI/CD','AWS','Azure','Nginx']},
+  {name_en:'Tools',name_fr:'Outils',glyph:'術',skills:['Git','Figma','Vite','Jest','Playwright']}],
+ projects:[
+  {title:'Kanban no Kiseki',description_en:'A real-time project board where teams drag, comment and ship together, with live cursors.',tags:['React','Node.js','WebSockets','PostgreSQL'],color_from:'#ff5d8f',color_to:'#ffc24b',glyph:'速'},
+  {title:'Pocket Market',description_en:'A mobile marketplace with chat, payments and offline-first listings.',tags:['React Native','Firebase','Stripe'],color_from:'#3fd0c9',color_to:'#2a6fdb',glyph:'市'},
+  {title:'Sentinel',description_en:'An API gateway with rate limits, auth and a live monitoring dashboard.',tags:['Go','Redis','Grafana'],color_from:'#2a1846',color_to:'#e8577a',glyph:'守'},
+  {title:'Hikari UI',description_en:'A themeable component library with accessible primitives and docs.',tags:['TypeScript','Storybook','CSS'],color_from:'#ffc24b',color_to:'#ff7a45',glyph:'光'},
+  {title:'Shadow Deploy',description_en:'One-command preview environments for every pull request.',tags:['Docker','GitHub Actions','AWS'],color_from:'#1b0e22',color_to:'#6b2a6e',glyph:'影'},
+  {title:'Pixel Ronin',description_en:'A fast browser action game with hand-tuned physics and pixel art.',tags:['Canvas','TypeScript','Web Audio'],color_from:'#e8384f',color_to:'#6b2a6e',glyph:'侍'}],
+ arcs:[
+  {label_en:'Origin arc',title_en:'First line of code',text_en:'Curiosity about how websites worked turned into late nights of tutorials and broken builds.'},
+  {label_en:'Training arc',title_en:'Learning the fundamentals',text_en:'Algorithms, databases and the web stack, built one side project at a time.'},
+  {label_en:'Freelance arc',title_en:'Shipping for real clients',text_en:'Sites, apps and APIs for real people with real deadlines.'},
+  {label_en:'Current arc',title_en:'Building everything',text_en:'Full-stack products from idea to launch. The next chapter is still being written.'}]};
+/* last content fetched from the database, so returning visitors don't see the built-in version flash first */
+if(LIVE){try{const c=JSON.parse(localStorage.getItem('portfolio-content'));if(c&&Array.isArray(c.groups)){content=c;document.body.classList.add('live')}}catch{}}
+async function loadRemote(){
+  if(!LIVE)return;
+  const get=q=>fetch(`${CFG.supabaseUrl.replace(/\/$/,'')}/rest/v1/${q}`,{headers:{apikey:CFG.supabaseAnonKey}}).then(r=>{if(!r.ok)throw new Error(q+': '+r.status);return r.json()});
+  const o='?select=*&order=position.asc,id.asc';
+  try{
+    const [profile,bars,groups,projects,arcs]=await Promise.all([get('profile?select=*&id=eq.1'),get('stat_bars'+o),get('skill_groups'+o),get('projects'+o),get('story_arcs'+o)]);
+    content={profile:profile[0]||null,bars,groups,projects,arcs};
+    localStorage.setItem('portfolio-content',JSON.stringify(content));
+    document.body.classList.add('live');updateUI();
+  }catch(e){console.warn('Portfolio: could not load content from Supabase, showing the saved or built-in content.',e)}}
 let lang='en';
 function t(key){const keys=key.split('.');let obj=i18n[lang];for(const k of keys){obj=obj[k];}return obj;}
 function setLang(newLang){lang=newLang;localStorage.setItem('lang',lang);$('#lang').textContent=lang.toUpperCase();updateUI();}
 function updateUI(){document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;const val=t(key);if(typeof val==='string'){if(key.includes('hint')||key.includes('tbc'))el.innerHTML=val;else if(key==='hero.rolePrefix'){el.firstChild.textContent=val+' ';}else el.textContent=val;}});renderDynamicContent();}
-function renderDynamicContent(){renderBars();renderGroups();renderEpisodes();renderArcs();}
-function renderBars(){const bars=t('bars');$('#bars').innerHTML=bars.map(([n,v])=>`<div class="bar"><span>${n}</span><div class="t"><div class="f" style="width:${v}%"></div></div><span>${v}</span></div>`).join('');}
-function renderGroups(){const groups=[['Frontend','攻',['JavaScript','HTML5 & CSS3','Laravel & PHP','Vue','Tailwind','React']],['Back end','守',['C# & Java','Python3','SQL','REST','GraphQL','Node.js']],['Data','記',['SQL','PostgreSQL','MongoDB','Redis','Firebase']],['Mobile','速',['Android','React Native','Flutter','Expo','PWA']],['DevOps','鋼',['Docker','Linux','CI/CD','AWS','Nginx']],['Tools','術',['Git','Figma','Vite','Jest','Playwright']]];$('#groups').innerHTML=groups.map(([n,k,a])=>`<div class="grp"><h3>${n}<span>${k}</span></h3><div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('');}
-function renderEpisodes(){const eps=[['Kanban no Kiseki','A real-time project board where teams drag, comment and ship together, with live cursors.',['React','Node.js','WebSockets','PostgreSQL'],'linear-gradient(135deg,#ff5d8f,#ffc24b)','速'],['Pocket Market','A mobile marketplace with chat, payments and offline-first listings.',['React Native','Firebase','Stripe'],'linear-gradient(135deg,#3fd0c9,#2a6fdb)','市'],['Sentinel','An API gateway with rate limits, auth and a live monitoring dashboard.',['Go','Redis','Grafana'],'linear-gradient(135deg,#2a1846,#e8577a)','守'],['Hikari UI','A themeable component library with accessible primitives and docs.',['TypeScript','Storybook','CSS'],'linear-gradient(135deg,#ffc24b,#ff7a45)','光'],['Shadow Deploy','One-command preview environments for every pull request.',['Docker','GitHub Actions','AWS'],'linear-gradient(135deg,#1b0e22,#6b2a6e)','影'],['Pixel Ronin','A fast browser action game with hand-tuned physics and pixel art.',['Canvas','TypeScript','Web Audio'],'linear-gradient(135deg,#e8384f,#6b2a6e)','侍']];const episodePrefix=t('episodes.episodePrefix');$('#eps').innerHTML=eps.map(([ttl,d,tags,g,k],i)=>`<article class="ep" tabindex="0"><div class="art" style="--g:${g}"><span class="glyph">${k}</span><span class="ttl">${ttl}</span><div class="glare"></div></div><div class="body"><div class="no">${episodePrefix} ${i+1}</div><h3>${ttl}</h3><p>${d}</p><div class="tags">${tags.map(x=>`<span>${x}</span>`).join('')}</div></div></article>`).join('');}
-function renderArcs(){const arcs=[['Origin arc','First line of code','Curiosity about how websites worked turned into late nights of tutorials and broken builds.'],['Training arc','Learning the fundamentals','Algorithms, databases and the web stack, built one side project at a time.'],['Freelance arc','Shipping for real clients','Sites, apps and APIs for real people with real deadlines.'],['Current arc','Building everything','Full-stack products from idea to launch. The next chapter is still being written.']];$('#arcs').innerHTML=arcs.map(([a,ttl,d])=>`<div class="arc"><b>${a}</b><h3>${ttl}</h3><p>${d}</p></div>`).join('');}
+function renderDynamicContent(){applyProfile();renderBars();renderGroups();renderEpisodes();renderArcs();}
+function setLink(sel,url){const a=$(sel),u=safeUrl(url);a.style.display=u?'':'none';if(u)a.href=u;}
+function applyProfile(){const p=content.profile;if(!p)return;
+  $('#heroName').innerHTML=`${esc(p.first_name)}<br>${esc(p.last_name)}`;
+  $('#pLevel').textContent=p.level||'';
+  [['#pClass','class'],['#pElement','element'],['#pMove','special_move'],['#pStatus','status']].forEach(([s,k])=>{const v=L(p,k);if(v)$(s).textContent=v});
+  [['about.title','title'],['about.bio','bio'],['contact.desc','contact_desc']].forEach(([key,k])=>{const v=L(p,k);if(v)$(`[data-i18n="${key}"]`).textContent=v});
+  if(p.email)$('#addr').textContent=p.email;
+  setLink('#sGithub',p.github_url);setLink('#sLinkedin',p.linkedin_url);setLink('#sTwitter',p.twitter_url);
+  const cv=safeUrl(p.resume_url)||'resume.pdf';$('#aboutResume').href=cv;$('#sResume').href=cv;}
+function renderBars(){$('#bars').innerHTML=content.bars.map(b=>{const v=Math.max(0,Math.min(100,+b.value||0));return `<div class="bar"><span>${esc(L(b,'label'))}</span><div class="t"><div class="f" style="width:${v}%"></div></div><span>${v}</span></div>`}).join('');}
+function renderGroups(){$('#groups').innerHTML=content.groups.map(g=>`<div class="grp"><h3>${esc(L(g,'name'))}<span>${esc(g.glyph)}</span></h3><div class="chips">${(g.skills||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>`).join('');
+  const rib=[...new Set(content.groups.flatMap(g=>g.skills||[]))].map(x=>`<span>${esc(x)}</span><i>✦</i>`).join('');$('#rib').innerHTML=rib+rib;}
+function renderEpisodes(){const pre=t('episodes.episodePrefix');
+  $('#eps').innerHTML=content.projects.map((p,i)=>{
+    const g=`linear-gradient(135deg,${safeColor(p.color_from,'#ff5d8f')},${safeColor(p.color_to,'#ffc24b')})`;
+    const img=safeUrl(p.image_url);const bg=img?`url('${encodeURI(img).replace(/'/g,'%27')}') center/cover,${g}`:g;
+    const live=safeUrl(p.project_url),code=safeUrl(p.repo_url);
+    const links=live||code?`<div class="plinks">${live?`<a href="${esc(live)}" target="_blank" rel="noopener">${t('episodes.live')} ↗</a>`:''}${code?`<a href="${esc(code)}" target="_blank" rel="noopener">${t('episodes.code')} ↗</a>`:''}</div>`:'';
+    return `<article class="ep" tabindex="0"><div class="art" style="--g:${esc(bg)}"><span class="glyph">${esc(p.glyph)}</span><span class="ttl">${esc(p.title)}</span><div class="glare"></div></div><div class="body"><div class="no">${pre} ${i+1}</div><h3>${esc(p.title)}</h3><p>${esc(L(p,'description'))}</p><div class="tags">${(p.tags||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>${links}</div></article>`}).join('');}
+function renderArcs(){$('#arcs').innerHTML=content.arcs.map(a=>`<div class="arc"><b>${esc(L(a,'label'))}</b><h3>${esc(L(a,'title'))}</h3><p>${esc(L(a,'text'))}</p></div>`).join('');}
 $('#lang').addEventListener('click',()=>{setLang(lang==='en'?'fr':'en');});
 lang=localStorage.getItem('lang')||'en';$('#lang').textContent=lang.toUpperCase();
 updateUI();
+loadRemote();
 
-/* data */
-const bars=t('bars');
-const groups=[
- ['Frontend','攻',['JavaScript','HTML5 & CSS3','Laravel & PHP','Vue','Tailwind','React']],
- ['Back end','守',['C# & Java','Python3','SQL','REST','GraphQL','Node.js']],
- ['Data','記',['SQL','PostgreSQL','MongoDB','Redis','Firebase']],
- ['Mobile','速',['Android','React Native','Flutter','Expo','PWA']],
- ['DevOps','鋼',['Docker','Linux','CI/CD','AWS','Nginx']],
- ['Tools','術',['Git','Figma','Vite','Jest','Playwright']]];
-const eps=[
- ['Kanban no Kiseki','A real-time project board where teams drag, comment and ship together, with live cursors.',['React','Node.js','WebSockets','PostgreSQL'],'linear-gradient(135deg,#ff5d8f,#ffc24b)','速'],
- ['Pocket Market','A mobile marketplace with chat, payments and offline-first listings.',['React Native','Firebase','Stripe'],'linear-gradient(135deg,#3fd0c9,#2a6fdb)','市'],
- ['Sentinel','An API gateway with rate limits, auth and a live monitoring dashboard.',['Go','Redis','Grafana'],'linear-gradient(135deg,#2a1846,#e8577a)','守'],
- ['Hikari UI','A themeable component library with accessible primitives and docs.',['TypeScript','Storybook','CSS'],'linear-gradient(135deg,#ffc24b,#ff7a45)','光'],
- ['Shadow Deploy','One-command preview environments for every pull request.',['Docker','GitHub Actions','AWS'],'linear-gradient(135deg,#1b0e22,#6b2a6e)','影'],
- ['Pixel Ronin','A fast browser action game with hand-tuned physics and pixel art.',['Canvas','TypeScript','Web Audio'],'linear-gradient(135deg,#e8384f,#6b2a6e)','侍']];
-const arcs=[
- ['Origin arc','First line of code','Curiosity about how websites worked turned into late nights of tutorials and broken builds.'],
- ['Training arc','Learning the fundamentals','Algorithms, databases and the web stack, built one side project at a time.'],
- ['Freelance arc','Shipping for real clients','Sites, apps and APIs for real people with real deadlines.'],
- ['Current arc','Building everything','Full-stack products from idea to launch. The next chapter is still being written.']];
-
-$('#bars').innerHTML=bars.map(([n,v])=>`<div class="bar"><span>${n}</span><div class="t"><div class="f" style="width:${v}%"></div></div><span>${v}</span></div>`).join('');
-$('#groups').innerHTML=groups.map(([n,k,a])=>`<div class="grp"><h3>${n}<span>${k}</span></h3><div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`).join('');
-const all=groups.flatMap(g=>g[2]);
-const rib=all.map(x=>`<span>${x}</span><i>✦</i>`).join('');
-$('#rib').innerHTML=rib+rib;
-$('#arcs').innerHTML=arcs.map(([a,t,d])=>`<div class="arc"><b>${a}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 /* scene generation */
 let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -379,9 +414,9 @@ function para(){px+=(tx-px)*.06;py+=(ty-py)*.06;const sy=Math.min(scrollY,innerH
 if(!RM)para();
 
 /* typewriter */
-const getTypewriterWords=()=>t('hero.roleSuffix');
+const getTypewriterWords=()=>{const p=content.profile,w=p&&(lang==='fr'&&p.roles_fr?.length?p.roles_fr:p.roles_en);return w&&w.length?w:t('hero.roleSuffix')};
 let wi=0,ci=getTypewriterWords()[0].length,del=true;const tw=$('#tw');
-function type(){const words=getTypewriterWords();const w=words[wi];
+function type(){const words=getTypewriterWords();wi%=words.length;
   if(del){ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}else{ci++;}
   tw.textContent=words[wi].slice(0,Math.max(ci,0));
   let t=del?40:85;if(!del&&ci>=words[wi].length){del=true;t=1800}
@@ -393,16 +428,16 @@ const nav=$('#nav');const onS=()=>nav.classList.toggle('s',scrollY>40);addEventL
 
 /* scramble headings */
 const kana='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン01';
-document.querySelectorAll('[data-s]').forEach(h=>{const orig=h.textContent;let run=false;
-  h.addEventListener('mouseenter',()=>{if(run||RM)return;run=true;let f=0;const n=orig.length;
+document.querySelectorAll('[data-s]').forEach(h=>{let run=false;
+  h.addEventListener('mouseenter',()=>{if(run||RM)return;run=true;const orig=h.textContent;let f=0;const n=orig.length;
     const it=setInterval(()=>{h.textContent=orig.split('').map((c,i)=>c===' '||i<f/2?c:kana[(Math.random()*kana.length)|0]).join('');f++;if(f/2>=n){clearInterval(it);h.textContent=orig;run=false}},22);});});
 
 /* tilt cards */
-document.querySelectorAll('.ep').forEach(c=>{
-  c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
-    c.style.setProperty('--ry',((x-.5)*14).toFixed(1)+'deg');c.style.setProperty('--rx',((.5-y)*12).toFixed(1)+'deg');
-    c.style.setProperty('--mx',(x*100).toFixed(0)+'%');c.style.setProperty('--my',(y*100).toFixed(0)+'%');});
-  c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});});
+const epsEl=$('#eps');
+epsEl.addEventListener('pointermove',e=>{const c=e.target.closest('.ep');if(!c)return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+  c.style.setProperty('--ry',((x-.5)*14).toFixed(1)+'deg');c.style.setProperty('--rx',((.5-y)*12).toFixed(1)+'deg');
+  c.style.setProperty('--mx',(x*100).toFixed(0)+'%');c.style.setProperty('--my',(y*100).toFixed(0)+'%');});
+epsEl.addEventListener('pointerout',e=>{const c=e.target.closest('.ep');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
 
 /* petals */
 const cv=$('#petals'),cx=cv.getContext('2d');let W,H,dpr;const P=[];let mx=-999,my=-999;
@@ -432,17 +467,16 @@ addEventListener('pointermove',e=>{cxt=e.clientX;cyt=e.clientY;cur.classList.tog
 (function mv(){cxp+=(cxt-cxp)*.2;cyp+=(cyt-cyp)*.2;cur.style.transform=`translate(${cxp}px,${cyp}px)`;requestAnimationFrame(mv)})();
 
 /* copy */
-$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#addr').textContent);b.textContent='Copied!';}catch{b.textContent='Select it above';}burst(e.clientX,e.clientY,30);setTimeout(()=>b.textContent='Copy email',1800)});
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#addr').textContent);b.textContent='Copied!';}catch{b.textContent='Select it above';}burst(e.clientX,e.clientY,30);setTimeout(()=>b.textContent=t('contact.copy'),1800)});
 
 /* terminal */
 const term=$('#term'),out=$('#tout'),tin=$('#tin');
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say=(h)=>{out.insertAdjacentHTML('beforeend',h+'\n');out.scrollTop=out.scrollHeight};
 const cmds={
  help:()=>`<span class="y">Commands</span>\n${t('terminal.help')}`,
  whoami:()=>t('terminal.whoami'),
- skills:()=>groups.map(([n,,a])=>`<span class="y">${n.padEnd(10)}</span>${a.join(', ')}`).join('\n'),
- projects:()=>eps.map(([ttl,d],i)=>`<span class="c">ep${i+1}</span> <span class="y">${ttl}</span>: ${d}`).join('\n'),
+ skills:()=>content.groups.map(g=>`<span class="y">${esc(L(g,'name').padEnd(10))}</span>${esc((g.skills||[]).join(', '))}`).join('\n'),
+ projects:()=>content.projects.map((p,i)=>`<span class="c">ep${i+1}</span> <span class="y">${esc(p.title)}</span>: ${esc(L(p,'description'))}`).join('\n'),
  contact:()=>`${t('terminal.contactEmail')}${esc($('#addr').textContent)}${t('terminal.contactEmailEnd')}`,
  sakura:()=>{for(let i=0;i<6;i++)setTimeout(()=>burst(Math.random()*innerWidth,innerHeight*.3,30),i*150);return t('terminal.sakuraMsg')},
  sudo:a=>a.join(' ')==='hire-me'?t('terminal.sudoYes')+(setTimeout(()=>location.hash='contact',600),''):t('terminal.sudoNo'),
