@@ -67,6 +67,10 @@ button,input,textarea{font:inherit;color:inherit}
 .card>header .no{font:600 13px var(--m);color:var(--sak)}
 .dirty{font:600 12px var(--m);color:var(--sun);border:1px solid rgba(255,194,75,.5);border-radius:999px;padding:2px 8px}
 .card.hidden-row{opacity:.6}
+.lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tr{border:0;background:transparent;color:var(--sak2);font:600 12px var(--m);cursor:pointer;padding:2px 4px;border-radius:6px}
+.tr:hover{color:var(--sun);background:rgba(255,255,255,.06)}
+.tr:disabled{opacity:.5;cursor:wait}
 .pill{font:600 12px var(--m);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
 .fields .full{grid-column:1/-1}
@@ -208,13 +212,15 @@ function fieldHTML(f, val) {
   const cls = o.full ? ' full' : '';
   const hint = o.hint ? `<small>${esc(o.hint)}</small>` : '';
   const id = 'f_' + key + '_' + Math.random().toString(36).slice(2, 7);
+  const twin = key.endsWith('_fr') ? 'English' : key.endsWith('_en') ? 'French' : '';
+  const lab = esc(label) + (twin ? ` <button type="button" class="tr" data-tr="${key}" title="Translate the ${twin} text into this field">↻ Translate from ${twin}</button>` : '');
   switch (type) {
     case 'textarea':
-      return `<label class="f${cls}" for="${id}">${esc(label)}${hint}<textarea id="${id}" data-k="${key}">${esc(val)}</textarea></label>`;
+      return `<label class="f${cls}" for="${id}"><span class="lrow">${lab}</span>${hint}<textarea id="${id}" data-k="${key}">${esc(val)}</textarea></label>`;
     case 'bool':
       return `<label class="f check${cls}"><input type="checkbox" data-k="${key}" data-type="bool" ${val ? 'checked' : ''}>${esc(label)}</label>`;
     case 'tags':
-      return `<div class="f${cls}"><label class="f" for="${id}">${esc(label)}${hint}</label><div class="chips" data-k="${key}" data-type="tags">${(val || []).map(chip).join('')}<input id="${id}" type="text" placeholder="Add…" aria-label="Add to ${esc(label)}"></div></div>`;
+      return `<div class="f${cls}"><label class="f" for="${id}"><span class="lrow">${lab}</span>${hint}</label><div class="chips" data-k="${key}" data-type="tags">${(val || []).map(chip).join('')}<input id="${id}" type="text" placeholder="Add…" aria-label="Add to ${esc(label)}"></div></div>`;
     case 'color':
       return `<label class="f${cls}" for="${id}">${esc(label)}<span class="colorrow"><input type="color" value="${esc(val || '#ff5d8f')}" data-mirror="${id}"><input id="${id}" type="text" data-k="${key}" value="${esc(val)}" pattern="#[0-9a-fA-F]{3,8}"></span></label>`;
     case 'image':
@@ -224,9 +230,51 @@ function fieldHTML(f, val) {
         <label class="btn s">Upload…<input type="file" accept="${esc(o.accept || '*/*')}" data-upload="${o.folder}" hidden></label>
         ${val ? `<a class="btn s" href="${esc(val)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div></div>`;
     default:
-      return `<label class="f${cls}" for="${id}">${esc(label)}${hint}<input id="${id}" type="${type}" data-k="${key}" value="${esc(val)}" ${o.min != null ? `min="${o.min}" max="${o.max}"` : ''}></label>`;
+      return `<label class="f${cls}" for="${id}"><span class="lrow">${lab}</span>${hint}<input id="${id}" type="${type}" data-k="${key}" value="${esc(val)}" ${o.min != null ? `min="${o.min}" max="${o.max}"` : ''}></label>`;
   }
 }
+/* ── English ⇄ French with the free MyMemory service (500 characters per request) ── */
+const decode = s => { const t = document.createElement('textarea'); t.innerHTML = s; return t.value; };
+async function translateChunk(q, from, to) {
+  const r = await fetch(`https://api.mymemory.translated.net/get?langpair=${from}|${to}&q=${encodeURIComponent(q)}`);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.responseStatus != 200 || j.quotaFinished) throw new Error(j.responseDetails || `translation service error ${r.status}`);
+  return decode(j.responseData.translatedText);
+}
+async function translateText(text, from, to) {
+  const out = [];
+  for (const line of String(text).split('\n')) {           // keep line breaks
+    if (!line.trim()) { out.push(line); continue; }
+    const chunks = [''];
+    for (const piece of line.match(/[^.!?]+[.!?]*\s*|.+$/g)) {  // whole sentences, ≤ 450 chars a request
+      const words = piece.length > 450 ? piece.split(/(?<=\s)/) : [piece];
+      for (const w of words) chunks[chunks.length - 1].length + w.length > 450 ? chunks.push(w) : chunks[chunks.length - 1] += w;
+    }
+    const done = [];
+    for (const c of chunks.filter(c => c.trim())) done.push(await translateChunk(c.trim(), from, to));
+    out.push(done.join(' '));
+  }
+  return out.join('\n');
+}
+// fill one _en or _fr field by translating its twin; returns false when there was nothing to translate
+async function translateField(root, key, { onlyEmpty = false } = {}) {
+  const to = key.slice(-2), from = to === 'fr' ? 'en' : 'fr';
+  const dst = root.querySelector(`[data-k="${key}"]`), src = root.querySelector(`[data-k="${key.slice(0, -2) + from}"]`);
+  if (!dst || !src) return false;
+  if (dst.dataset.type === 'tags') {
+    const words = [...src.querySelectorAll('.chip')].map(c => c.dataset.v);
+    if (!words.length || (onlyEmpty && dst.querySelector('.chip'))) return false;
+    const res = [];
+    for (const v of words) res.push(await translateText(v, from, to));
+    dst.querySelectorAll('.chip').forEach(c => c.remove());
+    dst.querySelector('input').insertAdjacentHTML('beforebegin', res.map(chip).join(''));
+    return true;
+  }
+  if (!src.value.trim() || (onlyEmpty && dst.value.trim())) return false;
+  dst.value = await translateText(src.value.trim(), from, to);
+  return true;
+}
+
 const chip = v => `<span class="chip" data-v="${esc(v)}">${esc(v)}<button type="button" aria-label="Remove ${esc(v)}">×</button></span>`;
 
 function readForm(root, fields) {
@@ -266,7 +314,26 @@ function wire(root, onDirty) {
     const box = e.target.closest('.chips');
     if (box && e.target.tagName === 'INPUT' && e.target.value.trim()) e.target.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
   });
-  root.addEventListener('click', e => {
+  root.addEventListener('click', async e => {
+    const one = e.target.closest('[data-tr]'), all = e.target.closest('[data-tr-all]');
+    if (one || all) {
+      e.preventDefault();
+      const keys = one ? [one.dataset.tr] : [...root.querySelectorAll('[data-tr]')].map(b => b.dataset.tr);
+      if (one) {
+        const fr = root.querySelector(`[data-k="${one.dataset.tr}"]`);
+        const filled = fr.dataset.type === 'tags' ? fr.querySelector('.chip') : fr.value.trim();
+        const [a, b] = one.dataset.tr.endsWith('_fr') ? ['French', 'English'] : ['English', 'French'];
+        if (filled && !confirm(`Replace the ${a} text with a new translation of the ${b}?`)) return;
+      }
+      const btn = one || all; btn.disabled = true; const label = btn.textContent; btn.textContent = 'Translating…';
+      let n = 0;
+      try { for (const k of keys) if (await translateField(root, k, { onlyEmpty: !!all })) n++; }
+      catch (err) { toast('Translation failed: ' + err.message, true); }
+      finally { btn.disabled = false; btn.textContent = label; }
+      if (n) { onDirty(); toast(`Translated ${n} field${n > 1 ? 's' : ''}. Check it, then click Save.`); }
+      else if (all) toast('Nothing to fill: every field with text in one language already has it in the other.');
+      return;
+    }
     const x = e.target.closest('.chip button');
     if (x) { x.parentElement.remove(); onDirty(); }
     const box = e.target.closest('.chips');
@@ -297,7 +364,7 @@ async function showProfile(panel) {
   panel.innerHTML = `<div class="head"><div><h2>Profile & about</h2><p>Your name, bio, profile card, contact details and résumé. Every text has an English and a French version; an empty French field shows the English one.</p></div></div>
     <form class="card" id="pform"><header><h3>${esc([row.first_name, row.last_name].filter(Boolean).join(' ') || 'Your profile')}</h3><span class="dirty" hidden>Unsaved</span></header>
     <div class="fields">${PROFILE.map(f => fieldHTML(f, f.group ? null : row[f[0]])).join('')}</div>
-    <div class="actions"><button class="btn p" type="submit">Save profile</button></div></form>`;
+    <div class="actions"><button type="button" class="btn s" data-tr-all>↻ Fill missing translations</button><button class="btn p" type="submit">Save profile</button></div></form>`;
   const form = $('#pform'), badge = form.querySelector('.dirty');
   wire(form, () => badge.hidden = false);
   form.addEventListener('submit', async e => {
@@ -380,7 +447,7 @@ function rowCard(L, r, i, rows) {
       <button type="button" class="btn s icon" data-act="down" title="Move down" aria-label="Move down" ${i === rows.length - 1 ? 'disabled' : ''}>↓</button></header>
     ${L.preview ? `<div class="swatch"></div>` : ''}
     <div class="fields" style="margin-top:${L.preview ? 16 : 0}px">${L.fields.map(f => fieldHTML(f, f[0] ? r[f[0]] : null)).join('')}</div>
-    <div class="actions"><button type="button" class="btn s danger" data-act="del">Delete</button><button class="btn p" type="submit">Save</button></div>`;
+    <div class="actions"><button type="button" class="btn s danger" data-act="del">Delete</button><span style="flex:1"></span>${L.fields.some(f => f[0]?.endsWith('_fr')) ? '<button type="button" class="btn s" data-tr-all>↻ Fill missing translations</button>' : ''}<button class="btn p" type="submit">Save</button></div>`;
   const badge = form.querySelector('.dirty');
   const paint = () => {
     const sw = form.querySelector('.swatch'); if (!sw) return;
