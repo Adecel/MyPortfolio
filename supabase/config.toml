@@ -1,0 +1,9 @@
+# Used only by the Supabase CLI when deploying the Edge Functions.
+project_id = "vgnoohedyccsfgetdqpq"
+
+# Visitors and Meta call these without a Supabase login.
+[functions.chat]
+verify_jwt = false
+
+[functions.whatsapp-webhook]
+verify_jwt = false

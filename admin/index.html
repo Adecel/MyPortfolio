@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
+<script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
 <style>
 :root{color-scheme:dark;--ink:#1a0f1f;--deep:#120a17;--panel:#1f1226;--line:rgba(255,179,201,.16);--sak:#ff5d8f;--sak2:#ffb3c9;--sun:#ffc24b;--teal:#3fd0c9;--red:#e8384f;--txt:#fbeef2;--mute:#cdb3c2;
 --d:'Dela Gothic One',Impact,system-ui,sans-serif;--b:'Zen Kaku Gothic New',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
@@ -103,6 +105,20 @@ input:focus,textarea:focus{border-color:var(--sak);outline:none}
 .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 .empty{color:var(--mute);text-align:center;padding:40px 10px;border:2px dashed var(--line);border-radius:20px}
 
+/* crop dialog */
+#crop{width:min(960px,94vw);max-height:94vh;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--txt);box-shadow:10px 10px 0 var(--red)}
+#crop::backdrop{background:rgba(10,5,14,.8);backdrop-filter:blur(4px)}
+#crop header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+#crop header h3{font-size:20px;flex:1}
+#crop header small{color:var(--mute)}
+#crop .stage{height:min(60vh,540px);background:#0b060e}
+#crop .stage img{display:block;max-width:100%}
+#crop footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+#crop footer .sp{flex:1}
+.cropper-view-box{outline:2px solid var(--sak);outline-color:rgba(255,93,143,.9)}
+.cropper-point{background:var(--sak)}
+.cropper-line{background:var(--sak)}
+
 /* toast */
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;padding:12px 18px;border-radius:12px;background:var(--teal);color:var(--ink);font-weight:700;transition:opacity .2s,transform .2s;z-index:50;max-width:min(90vw,560px)}
 #toast.on{opacity:1;transform:translateX(-50%)}
@@ -122,6 +138,22 @@ input:focus,textarea:focus{border-color:var(--sak);outline:none}
 
 <main id="app"></main>
 <div id="toast" role="status" aria-live="polite"></div>
+<dialog id="crop" aria-labelledby="cropTitle">
+  <header><h3 id="cropTitle">Crop image</h3><small>Drag to move · scroll or pinch to zoom · drag the corners to resize</small></header>
+  <div class="stage"><img id="cropImg" alt=""></div>
+  <footer>
+    <button type="button" class="btn s icon" data-c="rotL" title="Rotate left" aria-label="Rotate left">⟲</button>
+    <button type="button" class="btn s icon" data-c="rotR" title="Rotate right" aria-label="Rotate right">⟳</button>
+    <button type="button" class="btn s icon" data-c="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+    <button type="button" class="btn s icon" data-c="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+    <button type="button" class="btn s icon" data-c="flip" title="Flip horizontally" aria-label="Flip horizontally">⇋</button>
+    <button type="button" class="btn s" data-c="fit">Show whole image</button>
+    <button type="button" class="btn s" data-c="reset">Reset</button>
+    <span class="sp"></span>
+    <button type="button" class="btn s" data-c="cancel">Cancel</button>
+    <button type="button" class="btn p" data-c="ok">Crop &amp; use</button>
+  </footer>
+</dialog>
 
 <script src="../config.js"></script>
 <script type="module">
@@ -227,8 +259,10 @@ function fieldHTML(f, val) {
     case 'file':
       return `<div class="f${cls}"><label class="f" for="${id}">${esc(label)}${hint}</label><div class="media">${type === 'image' ? `<img alt="" src="${esc(val)}" ${val ? '' : 'hidden'}>` : ''}
         <input id="${id}" type="url" data-k="${key}" value="${esc(val)}" placeholder="https://…" style="flex:1;min-width:200px">
-        <label class="btn s">Upload…<input type="file" accept="${esc(o.accept || '*/*')}" data-upload="${o.folder}" hidden></label>
-        ${val ? `<a class="btn s" href="${esc(val)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</div></div>`;
+        <label class="btn s">Upload…<input type="file" accept="${esc(o.accept || '*/*')}" data-upload="${o.folder}" ${type === 'image' ? `data-crop="${o.aspect || 16 / 9}"` : ''} hidden></label>
+        ${type === 'image' ? `<button type="button" class="btn s" data-recrop ${val ? '' : 'hidden'}>Crop</button>` : ''}
+        <a class="btn s" data-open href="${esc(val)}" target="_blank" rel="noopener" ${val ? '' : 'hidden'}>Open ↗</a>
+        <button type="button" class="btn s danger" data-remove ${val ? '' : 'hidden'}>Remove</button></div></div>`;
     default:
       return `<label class="f${cls}" for="${id}"><span class="lrow">${lab}</span>${hint}<input id="${id}" type="${type}" data-k="${key}" value="${esc(val)}" ${o.min != null ? `min="${o.min}" max="${o.max}"` : ''}></label>`;
   }
@@ -275,6 +309,77 @@ async function translateField(root, key, { onlyEmpty = false } = {}) {
   return true;
 }
 
+// show or hide the preview, Open and Remove for an image/file field
+function setMedia(media, url, setInput = true) {
+  if (setInput) media.querySelector('[data-k]').value = url;
+  const img = media.querySelector('img'); if (img) { img.hidden = !url; if (url) img.src = url; else img.removeAttribute('src'); }
+  const open = media.querySelector('[data-open]'); open.hidden = !url; open.href = url || '#';
+  media.querySelector('[data-remove]').hidden = !url;
+  const rc = media.querySelector('[data-recrop]'); if (rc) rc.hidden = !url;
+}
+async function uploadTo(media, folder, file, onDirty) {
+  const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const path = `${folder}/${Date.now()}-${file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}.${ext}`;
+  toast('Uploading…');
+  const { error } = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+  if (error) return toast('Upload failed: ' + error.message, true);
+  setMedia(media, sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl);
+  onDirty(); toast('Uploaded. Click Save to keep it.');
+}
+
+// crop dialog: resolves to a new File, or null when cancelled
+function cropImage(src, aspect, name) {
+  const dlg = $('#crop'), img = $('#cropImg');
+  return new Promise(resolve => {
+    let cropper, flipped = 1;
+    const finish = file => { dlg.removeEventListener('click', onClick); dlg.removeEventListener('cancel', onCancel); cropper?.destroy(); img.removeAttribute('src'); dlg.close(); resolve(file); };
+    const onCancel = e => { e.preventDefault(); finish(null); };
+    const onClick = async e => {
+      const b = e.target.closest('[data-c]'); if (!b || !cropper) return;
+      const c = b.dataset.c;
+      if (c === 'rotL') cropper.rotate(-90);
+      if (c === 'rotR') cropper.rotate(90);
+      if (c === 'zoomIn') cropper.zoom(0.1);
+      if (c === 'zoomOut') cropper.zoom(-0.1);
+      if (c === 'flip') cropper.scaleX(flipped *= -1);
+      if (c === 'reset') { cropper.reset(); flipped = 1; }
+      if (c === 'fit') { // zoom out so the whole picture fits inside the frame; the gaps get the card colours
+        const cb = cropper.getCropBoxData(), cv = cropper.getCanvasData();
+        const r = Math.min(cb.width / cv.width, cb.height / cv.height);
+        cropper.zoomTo(cropper.getImageData().width / cropper.getImageData().naturalWidth * r);
+        const nv = cropper.getCanvasData();
+        cropper.setCanvasData({ left: cb.left + (cb.width - nv.width) / 2, top: cb.top + (cb.height - nv.height) / 2 });
+      }
+      if (c === 'cancel') finish(null);
+      if (c === 'ok') {
+        const canvas = cropper.getCroppedCanvas({ maxWidth: 1920, maxHeight: 1920, imageSmoothingQuality: 'high' });
+        if (!canvas) return toast('Could not read this image.', true);
+        let blob = await new Promise(r => canvas.toBlob(r, 'image/webp', 0.9));
+        if (!blob || blob.type !== 'image/webp') blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+        const ext = blob.type === 'image/webp' ? 'webp' : 'png';
+        finish(new File([blob], (name || 'image').replace(/\.[^.]+$/, '').replace(/^\d+-/, '') + '.' + ext, { type: blob.type }));
+      }
+    };
+    dlg.addEventListener('click', onClick);
+    dlg.addEventListener('cancel', onCancel);
+    img.onerror = () => { toast('Could not load this image for cropping.', true); finish(null); };
+    img.onload = () => {
+      img.onload = null;
+      cropper = new Cropper(img, { aspectRatio: aspect || NaN, viewMode: 0, dragMode: 'move', autoCropArea: 1, background: true, responsive: true, checkCrossOrigin: false, toggleDragModeOnDblclick: false });
+    };
+    img.crossOrigin = 'anonymous';             // lets the canvas read images already in Supabase storage
+    img.src = src;
+    dlg.showModal();
+  });
+}
+
+// after a save, delete an uploaded file that is no longer used (only files in our own bucket)
+async function dropOldFile(oldUrl, newUrl) {
+  const marker = `/storage/v1/object/public/${BUCKET}/`;
+  if (!oldUrl || oldUrl === newUrl || !oldUrl.includes(marker)) return;
+  await sb.storage.from(BUCKET).remove([decodeURIComponent(oldUrl.split(marker)[1].split('?')[0])]);
+}
+
 const chip = v => `<span class="chip" data-v="${esc(v)}">${esc(v)}<button type="button" aria-label="Remove ${esc(v)}">×</button></span>`;
 
 function readForm(root, fields) {
@@ -294,6 +399,7 @@ function readForm(root, fields) {
 // shared behaviour for chips, colour pickers, uploads and the "unsaved" badge
 function wire(root, onDirty) {
   root.addEventListener('input', e => {
+    if (e.target.closest('.media') && e.target.matches('[data-k]')) setMedia(e.target.closest('.media'), e.target.value.trim(), false);
     const m = e.target.dataset.mirror;
     if (m) document.getElementById(m).value = e.target.value;
     if (e.target.matches('[data-k][type=text]') && e.target.previousElementSibling?.type === 'color' && /^#[0-9a-f]{6}$/i.test(e.target.value)) e.target.previousElementSibling.value = e.target.value;
@@ -334,6 +440,19 @@ function wire(root, onDirty) {
       else if (all) toast('Nothing to fill: every field with text in one language already has it in the other.');
       return;
     }
+    if (e.target.closest('[data-recrop]')) {
+      const media = e.target.closest('.media'), url = media.querySelector('[data-k]').value.trim();
+      const up = media.querySelector('[data-upload]');
+      // fresh copy of the image with CORS headers, so a cached preview can't block the canvas
+      const file = await cropImage(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now(), +up.dataset.crop, url.split('/').pop().split('?')[0]);
+      if (file) await uploadTo(media, up.dataset.upload, file, onDirty);
+      return;
+    }
+    if (e.target.closest('[data-remove]')) {
+      setMedia(e.target.closest('.media'), '');
+      onDirty(); toast('Removed. Click Save to confirm.');
+      return;
+    }
     const x = e.target.closest('.chip button');
     if (x) { x.parentElement.remove(); onDirty(); }
     const box = e.target.closest('.chips');
@@ -342,17 +461,15 @@ function wire(root, onDirty) {
   root.addEventListener('change', async e => {
     const folder = e.target.dataset.upload;
     if (!folder || !e.target.files[0]) return;
-    const file = e.target.files[0], media = e.target.closest('.media');
-    const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
-    const path = `${folder}/${Date.now()}-${file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)}.${ext}`;
-    toast('Uploading…');
-    const { error } = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
-    e.target.value = '';
-    if (error) return toast('Upload failed: ' + error.message, true);
-    const url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
-    media.querySelector('[data-k]').value = url;
-    const img = media.querySelector('img'); if (img) { img.src = url; img.hidden = false; }
-    onDirty(); toast('Uploaded. Click Save to keep it.');
+    const input = e.target, media = input.closest('.media');
+    let file = input.files[0];
+    input.value = '';
+    if (input.dataset.crop && file.type.startsWith('image/') && file.type !== 'image/svg+xml') {
+      const src = URL.createObjectURL(file);
+      try { file = await cropImage(src, +input.dataset.crop, file.name); } finally { URL.revokeObjectURL(src); }
+      if (!file) return;                       // cancelled
+    }
+    await uploadTo(media, folder, file, onDirty);
   });
 }
 
@@ -376,6 +493,7 @@ async function showProfile(panel) {
     const { error } = await sb.from('profile').upsert({ id: 1, ...values, updated_at: new Date().toISOString() });
     btn.disabled = false;
     if (error) return toast('Could not save: ' + error.message, true);
+    await dropOldFile(row.resume_url, values.resume_url); row.resume_url = values.resume_url;
     badge.hidden = true; toast('Profile saved. Refresh the site to see it.');
   });
 }
@@ -416,6 +534,7 @@ async function showList(panel, key) {
       if (!confirm(`Delete “${L.name(r) || 'this item'}”? This can't be undone.`)) return;
       const { error } = await sb.from(L.table).delete().eq('id', r.id);
       if (error) return toast('Could not delete: ' + error.message, true);
+      await dropOldFile(r.image_url, null);
       toast('Deleted.'); showList(panel, key);
     }
   });
@@ -426,10 +545,12 @@ async function showList(panel, key) {
     if ('value' in values) values.value = Math.max(0, Math.min(100, values.value));
     if ('color_from' in values) { values.color_from ??= '#ff5d8f'; values.color_to ??= '#ffc24b'; }
     btn.disabled = true;
+    const oldImage = r.image_url;
     const { data, error } = await sb.from(L.table).update(values).eq('id', r.id).select().single();
     btn.disabled = false;
     if (error) return toast('Could not save: ' + error.message, true);
     Object.assign(r, data);
+    if ('image_url' in values) await dropOldFile(oldImage, r.image_url);
     card.querySelector('.dirty').hidden = true;
     card.querySelector('h3').textContent = L.name(r) || 'Untitled';
     card.classList.toggle('hidden-row', r.published === false);
